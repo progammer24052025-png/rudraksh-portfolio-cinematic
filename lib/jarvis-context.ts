@@ -2,35 +2,23 @@ import { PORTFOLIO } from './portfolio-data'
 import { GITHUB_USER, PROJECTS } from './projects'
 
 /**
- * Extracts and formats all portfolio content for Jarvis context
- * This serves as the RAG (Retrieval Augmented Generation) knowledge base
+ * Formats all portfolio content as Jarvis's knowledge base.
+ * Built from the same data the site renders, so the two never disagree.
  */
 export function getJarvisContext(): string {
-  const {
-    name,
-    tagline,
-    email,
-    github,
-    linkedin,
-    about,
-    research,
-    skills,
-    stats,
-    pillars,
-    journey,
-  } = PORTFOLIO
+  const { name, role, location, email, github, linkedin, resume, about, research, skillGroups, services, milestones } =
+    PORTFOLIO
 
-  const formattedStats = stats.map((s) => `${s.value}${s.suffix} ${s.label}`).join(' | ')
-
-  const formattedSkills = skills.join(', ')
-
-  const formattedPillars = pillars
-    .map((p) => `${p.num}. ${p.title}: ${p.desc}`)
+  const formattedSkills = skillGroups
+    .map((g) => `- ${g.group}: ${g.skills.map((s) => s.name).join(', ')}`)
     .join('\n')
+
+  const formattedServices = services.map((s, i) => `${i + 1}. ${s.title}: ${s.desc}`).join('\n')
 
   const formattedProjects = PROJECTS.map((p) =>
     [
       `- ${p.title}${p.featured ? ' (featured)' : ''}: ${p.tagline}`,
+      p.badge && `  Note: ${p.badge}`,
       p.problem && `  Problem: ${p.problem}`,
       p.built && `  Built: ${p.built.join('; ')}`,
       `  Stack: ${p.stack.join(', ')}`,
@@ -41,7 +29,7 @@ export function getJarvisContext(): string {
       .join('\n'),
   ).join('\n')
 
-  const formattedJourneyPoints = journey.points.join('\n- ')
+  const formattedMilestones = milestones.map((m) => `- ${m.date}: ${m.title}`).join('\n')
 
   return `
 PORTFOLIO KNOWLEDGE BASE FOR JARVIS
@@ -49,46 +37,30 @@ PORTFOLIO KNOWLEDGE BASE FOR JARVIS
 
 PERSONAL INFO:
 - Name: ${name}
+- Role: ${role} (${location})
 - Email: ${email}
 - GitHub: ${github}
-- LinkedIn: ${linkedin}
-- Tagline: ${tagline}
+- LinkedIn: ${linkedin}${resume ? `\n- Resume: ${resume}` : ''}
 
 ABOUT:
 ${about}
 
-RESEARCH & INTERESTS:
+CURRENTLY EXPLORING:
 ${research}
 
-CORE STATISTICS:
-${formattedStats}
+WHAT HE BUILDS:
+${formattedServices}
 
-TECHNICAL SKILLS:
+SKILLS:
 ${formattedSkills}
-
-THREE PILLARS OF APPROACH:
-${formattedPillars}
 
 PROJECTS:
 ${formattedProjects}
 
-CURRENT JOURNEY (${journey.period}):
-Role: ${journey.role} at ${journey.org}
-- ${formattedJourneyPoints}
+MILESTONES:
+${formattedMilestones}
 
-ADDITIONAL CONTEXT:
-- Building high-impact digital products with complete architectural ownership
-- Production-ready code across 10+ live deployments
-- AI integration as a feature, not a dependency
-- Bilingual capability: English and Hindi
-- Always open to elite collaborations and innovative challenges
+OTHER:
+- Open to internships and roles
 `
-}
-
-/**
- * Get a brief version of context for quick reference
- */
-export function getJarvisBriefContext(): string {
-  const { name, email, github, linkedin, skills } = PORTFOLIO
-  return `${name} | ${email} | GitHub: ${github} | LinkedIn: ${linkedin} | Skills: ${skills.slice(0, 5).join(', ')}`
 }

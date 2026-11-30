@@ -76,8 +76,8 @@ export function StatsStripView({
     stats.languages.length > 0 && { value: stats.languages.length, label: 'Languages shipped' },
     contributions
       ? { value: contributions.total, label: 'Contributions / yr' }
-      : { value: 2, suffix: '+', label: 'Years building' },
-  ].filter(Boolean) as Array<{ value: number; suffix?: string; label: string }>
+      : stats.sinceYear && { value: stats.sinceYear, label: 'Shipping since', plain: true },
+  ].filter(Boolean) as Array<{ value: number; suffix?: string; label: string; plain?: boolean }>
 
   return (
     <section id="vibe" aria-label="Proof of work" className="border-y border-border">
@@ -91,7 +91,11 @@ export function StatsStripView({
             transition={{ delay: i * 0.1, duration: 0.6 }}
             className="flex flex-col items-center gap-2 border-border px-4 py-10 text-center odd:border-r md:border-r md:last:border-r-0"
           >
-            <CountUp target={s.value} suffix={s.suffix} />
+            {s.plain ? (
+              <span className="font-display text-5xl text-primary md:text-7xl">{s.value}</span>
+            ) : (
+              <CountUp target={s.value} suffix={s.suffix} />
+            )}
             <span className="text-xs tracking-[0.25em] text-muted-foreground">{s.label.toUpperCase()}</span>
           </motion.div>
         ))}

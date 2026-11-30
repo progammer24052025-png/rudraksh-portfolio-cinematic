@@ -1,7 +1,7 @@
 'use client'
 
 import { motion } from 'framer-motion'
-import { Mail, MapPin } from 'lucide-react'
+import { Download, Mail, MapPin } from 'lucide-react'
 import { PORTFOLIO } from '@/lib/portfolio-data'
 
 function GithubIcon({ className }: { className?: string }) {
@@ -31,17 +31,15 @@ export function Finale() {
           transition={{ duration: 0.7 }}
         >
           <span className="text-xs tracking-[0.3em] text-primary">
-            TRANSMISSION NODE
+            OPEN TO INTERNSHIPS &amp; ROLES
           </span>
           <h2 className="mt-2 font-display text-[13vw] leading-[0.9] text-foreground md:text-8xl">
-            LET&apos;S DESIGN
+            GOT A PROJECT?
             <br />
-            THE FUTURE<span className="text-primary">_</span>
+            <span className="text-primary">LET&apos;S BUILD IT</span> TOGETHER<span className="text-primary">_</span>
           </h2>
           <p className="mt-6 max-w-xl text-pretty leading-relaxed text-foreground/80">
-            Seeking elite collaborations and innovative challenges. Whether
-            you&apos;re building the next great AI or just want to discuss the
-            future of frontend architecture.
+            Hiring for an internship or junior role, or need something built? Email me.
           </p>
         </motion.div>
 
@@ -57,8 +55,18 @@ export function Finale() {
             className="flex items-center gap-3 bg-primary px-6 py-4 text-xs font-medium tracking-[0.25em] text-primary-foreground transition-transform hover:scale-105"
           >
             <Mail className="size-4" aria-hidden="true" />
-            BROADCAST SIGNAL
+            EMAIL ME
           </a>
+          {PORTFOLIO.resume && (
+            <a
+              href={PORTFOLIO.resume}
+              download
+              className="flex items-center gap-3 border border-primary/60 px-6 py-4 text-xs tracking-[0.25em] text-primary transition-colors hover:bg-primary hover:text-primary-foreground"
+            >
+              <Download className="size-4" aria-hidden="true" />
+              DOWNLOAD RESUME
+            </a>
+          )}
           <a
             href={PORTFOLIO.linkedin}
             target="_blank"
@@ -81,7 +89,7 @@ export function Finale() {
             <Mail className="size-4 text-primary" aria-hidden="true" />
             <div>
               <span className="block text-[10px] tracking-[0.3em] text-muted-foreground">
-                SECURE CHANNEL
+                EMAIL
               </span>
               <a
                 href={`mailto:${PORTFOLIO.email}`}
@@ -95,7 +103,7 @@ export function Finale() {
             <MapPin className="size-4 text-primary" aria-hidden="true" />
             <div>
               <span className="block text-[10px] tracking-[0.3em] text-muted-foreground">
-                LOCAL ORIGIN
+                BASED IN
               </span>
               <span className="text-sm text-foreground">{PORTFOLIO.location}</span>
             </div>
@@ -109,7 +117,7 @@ export function Finale() {
             RUDRAKSH<span className="text-primary">.</span>
           </span>
           <p className="text-xs text-muted-foreground">
-            © 2026 Rudraksh Patel. Built with Vibe &amp; AI.
+            © 2026 Rudraksh Patel. Designed &amp; built by me, with Next.js.
           </p>
           <div className="flex gap-6">
             <a

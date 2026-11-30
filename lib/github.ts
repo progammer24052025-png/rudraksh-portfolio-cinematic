@@ -8,6 +8,7 @@ export type RepoStats = {
   language: string | null
   stars: number
   pushedAt: string
+  createdAt: string
   fork: boolean
 }
 
@@ -15,6 +16,7 @@ export type Project = CuratedProject & {
   url: string
   stars: number
   pushedAt: string | null
+  createdAt: string | null
   language: string | null
 }
 
@@ -41,6 +43,7 @@ async function fetchRepos(): Promise<RepoStats[]> {
       language: string | null
       stargazers_count: number
       pushed_at: string
+      created_at: string
       fork: boolean
     }>
     return data.map((r) => ({
@@ -51,6 +54,7 @@ async function fetchRepos(): Promise<RepoStats[]> {
       language: r.language,
       stars: r.stargazers_count,
       pushedAt: r.pushed_at,
+      createdAt: r.created_at,
       fork: r.fork,
     }))
   } catch (err) {
@@ -77,6 +81,7 @@ export async function getPortfolioProjects(): Promise<{
       url: r?.url ?? `https://github.com/${GITHUB_USER}/${p.repo}`,
       stars: r?.stars ?? 0,
       pushedAt: r?.pushedAt ?? null,
+      createdAt: r?.createdAt ?? null,
       language: r?.language ?? null,
     }
   })
@@ -99,6 +104,8 @@ export type ProofStats = {
   liveProjects: number
   /** Languages across public repos, most-used first */
   languages: Array<{ name: string; repos: number }>
+  /** Year of the earliest public repo */
+  sinceYear: number | null
 }
 
 export async function getProofStats(): Promise<ProofStats> {
@@ -114,6 +121,7 @@ export async function getProofStats(): Promise<ProofStats> {
     languages: [...counts.entries()]
       .map(([name, n]) => ({ name, repos: n }))
       .sort((a, b) => b.repos - a.repos),
+    sinceYear: repos.length ? Math.min(...repos.map((r) => new Date(r.createdAt).getFullYear())) : null,
   }
 }
 

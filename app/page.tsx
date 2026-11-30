@@ -2,7 +2,8 @@ import { SiteNav } from '@/components/site-nav'
 import { Hero } from '@/components/hero'
 import { StatsStrip } from '@/components/proof-strip'
 import { MotionProvider } from '@/components/motion-provider'
-import { Pillars } from '@/components/pillars'
+import { Services } from '@/components/services'
+import { Skills } from '@/components/skills'
 import { Work } from '@/components/work'
 import { Journey } from '@/components/journey'
 import { Finale } from '@/components/finale'
@@ -15,8 +16,9 @@ export default function Home() {
       <main>
         <Hero />
         <StatsStrip />
-        <Pillars />
+        <Services />
         <Work />
+        <Skills />
         <Journey />
         <Finale />
       </main>

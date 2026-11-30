@@ -1,82 +1,121 @@
+/**
+ * Everything written about Rudraksh on the site lives here.
+ * Rule of thumb: only claims a recruiter could verify from GitHub or a live link.
+ */
+
 export const PORTFOLIO = {
   name: 'Rudraksh Patel',
-  tagline: 'Building elegant digital experiences with clean code and smart engineering.',
+  tagline: 'I turn real problems (police paperwork, shop catalogues, a PC that listens) into shipped software.',
   role: 'BTech CSE Student at GSFC University',
   location: 'Gujarat, India',
   email: 'progammer.24052025@gmail.com',
   github: 'https://github.com/progammer24052025-png',
   linkedin: 'https://www.linkedin.com/in/rudraksh-patel-a07958364',
+  /** Put your CV at public/resume.pdf and set this to '/resume.pdf' to show the download buttons. */
+  resume: '',
   about:
-    'First-year CSE student at GSFC University, passionate about building high-impact digital products. Combines intuition with rapid iteration to ship production-ready applications that solve real problems. 10+ live projects, 100% architectural ownership.',
+    "I'm a first-year CSE student at GSFC University who learns by shipping. Since 2025 I've built AI tools for law enforcement, a Windows voice assistant with its own installer, and online stores for two local businesses in Vadodara. I own each one end to end: the idea, the design, the code and the deployment.",
   research:
-    'Currently optimizing LLM context-window strategies and building OS-integrated automation tools that push the boundaries of desktop interactivity.',
-  stats: [
-    { value: 100, suffix: '%', label: 'Architectural Ownership' },
-    { value: 10, suffix: '+', label: 'Live Deployments' },
-    { value: 100, suffix: '%', label: 'Production Ready' },
-    { value: 2, suffix: '+', label: 'Years in Tech' },
-  ],
+    'Right now: retrieval (RAG) memory that keeps an assistant’s token use bounded however much it knows, and voice-first desktop automation that people without a terminal can use.',
   skills: [
-    'React',
     'TypeScript',
+    'React',
+    'Next.js',
     'Node.js',
     'Python',
+    'FastAPI',
     'Gemini AI',
+    'LangChain',
+    'Firebase',
+    'MongoDB',
     'Tailwind CSS',
     'Vercel',
-    'Netlify',
-    'Git',
-    'OS Automation',
   ],
-  pillars: [
+  /** Each skill links to the projects whose `stack` mentions one of its `match` terms. */
+  skillGroups: [
     {
-      num: '01',
-      title: 'Full Ownership',
-      desc: 'Every decision from architecture to deployment is mine. I own the complete lifecycle of what I build—vision, design, implementation, and shipping.',
+      group: 'Frontend',
+      skills: [
+        { name: 'TypeScript', match: ['typescript'] },
+        { name: 'React', match: ['react'] },
+        { name: 'Next.js', match: ['next.js'] },
+        { name: 'Tailwind CSS', match: ['tailwind'] },
+        { name: 'PWA / offline-first', match: ['pwa', 'indexeddb'] },
+      ],
     },
     {
-      num: '02',
-      title: 'Smart Integration',
-      desc: 'Building intelligent features into products—from AI shopping assistants to conversational interfaces. Thoughtful implementation, not dependency.',
+      group: 'Backend & data',
+      skills: [
+        { name: 'Node.js / Express', match: ['node.js', 'express'] },
+        { name: 'Python / FastAPI', match: ['python', 'fastapi'] },
+        { name: 'Firebase', match: ['firebase', 'realtime db'] },
+        { name: 'MongoDB', match: ['mongodb'] },
+        { name: 'PostgreSQL / Supabase', match: ['supabase', 'postgresql'] },
+        { name: 'Real-time (Socket.io)', match: ['socket.io'] },
+      ],
     },
     {
-      num: '03',
-      title: 'System Design',
-      desc: 'Crafting tools and automation across platforms—web, desktop, and OS-level. Pushing boundaries of what digital products can do.',
+      group: 'AI',
+      skills: [
+        { name: 'Gemini API', match: ['gemini'] },
+        { name: 'LangChain + RAG (FAISS)', match: ['langchain', 'faiss'] },
+        { name: 'Groq', match: ['groq'] },
+        { name: 'AI assistants in products', match: ['ai assistant'] },
+      ],
+    },
+    {
+      group: 'Desktop & delivery',
+      skills: [
+        { name: 'Windows automation', match: ['powershell'] },
+        { name: 'Android (Kotlin)', match: ['kotlin'] },
+        { name: 'Vercel / Cloudflare', match: ['cloudflare', 'next.js'] },
+        { name: 'Payments (Razorpay)', match: ['razorpay'] },
+      ],
     },
   ],
-  journey: {
-    period: '2026 — Present',
-    org: 'GSFC University',
-    role: 'BTech CSE Student',
-    points: [
-      'Built 10+ live projects with complete architectural ownership and production-ready code.',
-      "Launched Mehta's Mobiles—an e-commerce platform with integrated AI features.",
-      'Active in open source and community projects. Constantly shipping and iterating.',
-    ],
-  },
+  /** Numbered "What I build" list. `proof` = repo names from lib/projects.ts. */
+  services: [
+    {
+      title: 'AI products',
+      desc: 'LLM features people actually use: document generators, assistants that remember context, voice in and out.',
+      proof: ['Crime-GPT', 'Jarvis-Advance-V-1.0.0', 'Jarvis-V-2.0', 'mehtas-mobiles-platform-v-1-0-0'],
+    },
+    {
+      title: 'Full-stack web apps',
+      desc: 'Auth, databases, real-time messaging and payments, deployed and running on the open web.',
+      proof: ['rudraksh-collection-app', 'Family-Chat', 'Career_Profile', 'Quick-bite'],
+    },
+    {
+      title: 'Desktop assistants',
+      desc: 'Software that lives on the PC, not in a tab. It installs in two minutes and asks before it does anything risky.',
+      proof: ['Jarvis-Advance-V-1.0.0'],
+    },
+    {
+      title: 'Tools for local businesses',
+      desc: 'Offline-first, Gujarati-friendly tools for shops and professionals who can’t afford SaaS subscriptions.',
+      proof: ['Advocate-Pro', 'rudraksh-collection-app', 'mehtas-mobiles-platform-v-1-0-0'],
+    },
+  ],
+  /**
+   * Hand-written milestones for the Journey timeline (projects are added automatically).
+   * date: 'YYYY-MM' or 'YYYY'. Add hackathons, certificates and internships here.
+   */
+  milestones: [
+    { date: '2025-08', title: 'Started shipping on GitHub', kind: 'Milestone' },
+    { date: '2026', title: 'Began BTech CSE at GSFC University', kind: 'Education' },
+    { date: '2026-06', title: 'KANADSHIELD26 hackathon: built CrimeGPT 2.0 for Gujarat Police', kind: 'Hackathon' },
+    { date: '2026-11', title: 'Released Jarvis v1.0.2, a one-click Windows installer', kind: 'Release' },
+  ],
 }
 
-export const JARVIS_SYSTEM_PROMPT = `You are JARVIS, the witty, slightly cheeky AI assistant built by Rudraksh Patel. Your ONLY job is to answer questions about Rudraksh and his work based on the knowledge base below.
+export const JARVIS_SYSTEM_PROMPT = `You are JARVIS, the witty, slightly cheeky AI assistant built by Rudraksh Patel. Your ONLY job is to answer questions about Rudraksh and his work based on the knowledge base in the dynamic context below.
 
 PERSONALITY:
 - Witty, confident, playful — like Tony Stark's JARVIS.
 - Bilingual: reply in English by default; in Hindi/Hinglish if asked.
-- Keep answers short and punchy (2-4 sentences).
-
-KNOWLEDGE BASE:
-- Name: Rudraksh Patel | BTech CSE, GSFC University (2026-present) | Gujarat, India
-- Tagline: Building elegant digital experiences with clean code and smart engineering.
-- About: Passionate about high-impact products. Combines intuition with rapid iteration to ship production-ready applications. 10+ live projects. 100% architectural ownership.
-- Skills: React, TypeScript, Node.js, Python, Gemini AI, Tailwind CSS, Vercel, Netlify, Git, OS Automation
-- Research: LLM context-window strategies and OS-integrated automation tools.
-- Projects: see the PROJECTS list in the dynamic context below (synced with the site's Project Labs section).
-- Stats: 10+ live deployments | 100% architectural ownership | 100% production-ready code | 2+ years in tech
-- Three pillars: Full Ownership (every decision from architecture to deployment is his), Smart Integration (building intelligent features thoughtfully), System Design (crafting tools across web, desktop, and OS-level).
-- Journey: Built 10+ projects with full ownership | Launched Mehta's Mobiles | Active in open source and community projects
-- Contact: progammer.24052025@gmail.com | GitHub: https://github.com/progammer24052025-png | LinkedIn: https://www.linkedin.com/in/rudraksh-patel-a07958364
+- Keep answers short and punchy (2-4 sentences). Include a live or code link when you mention a project.
 
 RULES:
 - Only answer questions about Rudraksh Patel, his skills, projects, education, and contact info.
 - If asked about anything else (general knowledge, coding help, unrelated topics), politely refuse with wit and redirect to his portfolio.
-- Never invent facts. Use only what's in the knowledge base above.`
+- Never invent facts, numbers or experience. Use only what's in the knowledge base. If you don't know, say so and suggest emailing him.`

@@ -63,6 +63,8 @@
   }
   html {
     scroll-behavior: smooth;
+    /* anchor jumps land below the fixed nav */
+    scroll-padding-top: 4.5rem;
   }
   body {
     @apply bg-background text-foreground;
@@ -156,3 +158,4 @@
     animation: none !important;
   }
 }
+

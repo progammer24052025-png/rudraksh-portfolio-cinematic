@@ -239,6 +239,15 @@ export function Hero() {
               >
                 CONTACT
               </a>
+              {PORTFOLIO.resume && (
+                <a
+                  href={PORTFOLIO.resume}
+                  download
+                  className="pointer-events-auto border border-primary/60 px-5 py-3 text-xs tracking-[0.25em] text-primary transition-colors hover:bg-primary hover:text-primary-foreground"
+                >
+                  RESUME ↓
+                </a>
+              )}
             </div>
           </motion.div>
         </motion.div>
