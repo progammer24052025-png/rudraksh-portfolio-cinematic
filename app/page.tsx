@@ -7,7 +7,7 @@ import { Skills } from '@/components/skills'
 import { Work } from '@/components/work'
 import { Journey } from '@/components/journey'
 import { Finale } from '@/components/finale'
-import { JarvisChat } from '@/components/jarvis-chat'
+import { JarvisChat } from '@/components/jarvis-lazy'
 
 export default function Home() {
   return (

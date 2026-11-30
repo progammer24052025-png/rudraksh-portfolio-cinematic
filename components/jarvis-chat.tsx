@@ -13,8 +13,8 @@ const SUGGESTIONS = [
   'How do I contact him?',
 ]
 
-export function JarvisChat() {
-  const [open, setOpen] = useState(false)
+export function JarvisChat({ initialOpen = false }: { initialOpen?: boolean }) {
+  const [open, setOpen] = useState(initialOpen)
   const [input, setInput] = useState('')
   const scrollRef = useRef<HTMLDivElement>(null)
 
@@ -30,7 +30,7 @@ export function JarvisChat() {
   }, [messages])
 
   const send = (text: string) => {
-    if (!text.trim() || status !== 'ready') return
+    if (!text.trim() || (status !== 'ready' && status !== 'error')) return
     sendMessage({ text })
     setInput('')
   }
@@ -39,12 +39,13 @@ export function JarvisChat() {
     <>
       {/* Launcher */}
       <motion.button
-        initial={{ opacity: 0, scale: 0.5 }}
+        // When loaded on demand the placeholder launcher was already visible
+        initial={initialOpen ? false : { opacity: 0, scale: 0.5 }}
         animate={{ opacity: 1, scale: 1 }}
-        transition={{ delay: 1.2 }}
+        transition={{ delay: initialOpen ? 0 : 1.2 }}
         onClick={() => setOpen(true)}
         className={`fixed bottom-6 right-6 z-50 flex items-center gap-3 rounded-full border border-primary/40 bg-secondary px-5 py-3 shadow-lg shadow-primary/10 transition hover:border-primary ${open ? 'pointer-events-none opacity-0' : 'opacity-100'}`}
-        aria-label="Open Jarvis AI assistant"
+        aria-label="Ask Jarvis, Rudraksh's AI assistant"
       >
         <span className="relative flex h-2.5 w-2.5">
           <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-primary opacity-60" />
@@ -139,6 +140,17 @@ export function JarvisChat() {
                       <span className="sr-only">Jarvis is thinking</span>
                     </div>
                   )}
+                  {error && (
+                    <p role="alert" className="self-start rounded-lg border border-destructive/40 px-3.5 py-2.5 text-sm text-foreground/85">
+                      {(() => {
+                        try {
+                          return JSON.parse(error.message).error as string
+                        } catch {
+                          return 'Jarvis is offline right now. Try again shortly, or email Rudraksh directly.'
+                        }
+                      })()}
+                    </p>
+                  )}
                 </div>
               )}
             </div>
@@ -168,7 +180,7 @@ export function JarvisChat() {
               />
               <button
                 type="submit"
-                disabled={status !== 'ready' || !input.trim()}
+                disabled={(status !== 'ready' && status !== 'error') || !input.trim()}
                 className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground transition hover:opacity-90 disabled:opacity-40"
                 aria-label="Send message"
               >

@@ -23,19 +23,17 @@ export async function Work() {
             Real products with real users in mind: police paperwork, a Windows assistant, and two local
             stores in Vadodara. Every screenshot below is the live app.
           </p>
-          <dl className="mt-8 flex flex-wrap gap-x-10 gap-y-3 text-xs tracking-[0.25em]">
+          <div className="mt-8 flex flex-wrap gap-x-10 gap-y-3 text-xs tracking-[0.25em]">
             {totalRepos > 0 && (
-              <div className="flex items-baseline gap-2">
-                <dt className="sr-only">Public repositories</dt>
-                <dd className="font-display text-3xl tracking-normal text-primary">{totalRepos}</dd>
+              <p className="flex items-baseline gap-2">
+                <span className="font-display text-3xl tracking-normal text-primary">{totalRepos}</span>
                 <span className="text-muted-foreground">PUBLIC REPOS</span>
-              </div>
+              </p>
             )}
-            <div className="flex items-baseline gap-2">
-              <dt className="sr-only">Live projects</dt>
-              <dd className="font-display text-3xl tracking-normal text-primary">{liveCount}</dd>
+            <p className="flex items-baseline gap-2">
+              <span className="font-display text-3xl tracking-normal text-primary">{liveCount}</span>
               <span className="text-muted-foreground">LIVE PROJECTS</span>
-            </div>
+            </p>
             <a
               href={`https://github.com/${GITHUB_USER}`}
               target="_blank"
@@ -44,7 +42,7 @@ export async function Work() {
             >
               VIEW GITHUB PROFILE ↗
             </a>
-          </dl>
+          </div>
         </div>
 
         <div className="mt-16">

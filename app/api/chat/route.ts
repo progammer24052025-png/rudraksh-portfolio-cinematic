@@ -8,11 +8,50 @@ import {
 import { google } from '@ai-sdk/google'
 import { JARVIS_SYSTEM_PROMPT } from '@/lib/portfolio-data'
 import { getJarvisContext } from '@/lib/jarvis-context'
+import { clientIp, rateLimit } from '@/lib/rate-limit'
 
 export const maxDuration = 30
 
+// Abuse guards: Jarvis only answers questions about the portfolio, so real
+// visitors never come close to these.
+const PER_MINUTE = 8
+const PER_DAY = 60
+const MAX_MESSAGES = 20
+const MAX_CHARS_PER_MESSAGE = 1000
+
+const json = (status: number, body: object, headers: Record<string, string> = {}) =>
+  new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json', ...headers } })
+
 export async function POST(req: Request) {
-  const { messages }: { messages: UIMessage[] } = await req.json()
+  const ip = clientIp(req)
+  for (const [limit, windowMs] of [
+    [PER_MINUTE, 60_000],
+    [PER_DAY, 86_400_000],
+  ] as const) {
+    const r = rateLimit(`${ip}:${windowMs}`, limit, windowMs)
+    if (!r.ok) {
+      return json(
+        429,
+        { error: 'Jarvis needs a breather. Try again in a little while, or just email Rudraksh.' },
+        { 'Retry-After': String(r.retryAfter) },
+      )
+    }
+  }
+
+  let messages: UIMessage[]
+  try {
+    ;({ messages } = await req.json())
+  } catch {
+    return json(400, { error: 'Invalid request.' })
+  }
+  if (!Array.isArray(messages) || messages.length === 0) return json(400, { error: 'Invalid request.' })
+
+  // Keep only the recent conversation and cap message size
+  messages = messages.slice(-MAX_MESSAGES)
+  const tooLong = messages.some((m) =>
+    m.parts?.some((p) => p.type === 'text' && p.text.length > MAX_CHARS_PER_MESSAGE),
+  )
+  if (tooLong) return json(413, { error: 'That message is a bit long for Jarvis. Keep it under 1,000 characters.' })
 
   // Get dynamic portfolio context for RAG-like behavior
   const portfolioContext = getJarvisContext()

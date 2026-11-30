@@ -107,7 +107,7 @@ export function StatsStripView({
             <span className="text-primary">SHIPS IN</span>
             {stats.languages.slice(0, 6).map((l) => (
               <span key={l.name}>
-                {l.name.toUpperCase()} <span className="text-foreground/40">×{l.repos}</span>
+                {l.name.toUpperCase()} <span className="text-foreground/70">×{l.repos}</span>
               </span>
             ))}
           </p>

@@ -11,7 +11,7 @@ import { useEffect, useRef } from 'react'
 export function ParticlePortrait({
   src,
   onDone,
-  duration = 2400,
+  duration = 2000,
 }: {
   src: string
   onDone: () => void
@@ -27,7 +27,11 @@ export function ParticlePortrait({
     const ctx = canvas?.getContext('2d')
     if (!canvas || !parent || !ctx) return
 
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    // Skip the effect for reduced motion, Data Saver, or low-end devices
+    const nav = navigator as Navigator & { connection?: { saveData?: boolean }; deviceMemory?: number }
+    const lowEnd =
+      (navigator.hardwareConcurrency ?? 8) <= 4 || (nav.deviceMemory ?? 8) <= 4 || nav.connection?.saveData === true
+    if (lowEnd || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       doneRef.current()
       return
     }
@@ -35,7 +39,8 @@ export function ParticlePortrait({
     let raf = 0
     let cancelled = false
     const img = new window.Image()
-    img.src = src
+    // Sample a small optimised copy (~40 KB) instead of the full-size original
+    img.src = src.startsWith('/') ? `/_next/image?url=${encodeURIComponent(src)}&w=640&q=75` : src
 
     img.onload = () => {
       if (cancelled) return
@@ -54,7 +59,7 @@ export function ParticlePortrait({
       const dy = H - dh
 
       // Sample the photo on a coarse grid
-      const step = W < 640 ? 3.5 : 4.5
+      const step = W < 640 ? 5 : 5.5 // ~2–3k particles: smooth even on phones
       const cols = Math.floor(dw / step)
       const rows = Math.floor(dh / step)
       const off = document.createElement('canvas')

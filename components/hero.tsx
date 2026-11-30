@@ -191,8 +191,9 @@ export function Hero() {
         >
           <h1 className="font-display text-[21vw] leading-[0.85] tracking-tight md:text-[17vw]">
             <motion.span
-              initial={{ opacity: 0, y: 40, letterSpacing: '0.2em' }}
-              animate={introDone ? { opacity: 1, y: 0, letterSpacing: '0em' } : {}}
+              // Visible from first paint (no opacity fade) so it counts for LCP immediately
+              initial={{ y: 40, letterSpacing: '0.2em' }}
+              animate={introDone ? { y: 0, letterSpacing: '0em' } : {}}
               transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
               className="block bg-gradient-to-b from-foreground via-foreground/90 to-foreground/20 bg-clip-text text-transparent"
             >
@@ -217,8 +218,8 @@ export function Hero() {
           className="absolute left-5 top-[18%] z-30 max-w-[88vw] md:left-14 md:top-[30%] md:max-w-md"
         >
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={introDone ? { opacity: 1, y: 0 } : {}}
+            initial={{ y: 16 }}
+            animate={{ y: 0 }}
             transition={{ duration: 0.8 }}
           >
             <span className="font-cursive text-3xl text-primary md:text-4xl">hi, I&apos;m Rudraksh Patel</span>

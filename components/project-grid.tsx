@@ -69,7 +69,7 @@ export function ProjectGrid({ projects, extras }: { projects: GridProject[]; ext
                   // No live build to screenshot: show the real tech, not a stock image
                   <div className="flex h-full flex-col justify-between p-5">
                     <span className="text-[10px] tracking-[0.3em] text-primary">SOURCE ONLY</span>
-                    <div className="flex flex-wrap gap-x-3 gap-y-1 font-display text-2xl leading-tight text-foreground/25">
+                    <div className="flex flex-wrap gap-x-3 gap-y-1 font-display text-2xl leading-tight text-foreground/50">
                       {p.stack.map((s) => (
                         <span key={s}>{s.toUpperCase()}</span>
                       ))}
