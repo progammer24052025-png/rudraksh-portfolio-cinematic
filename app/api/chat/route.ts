@@ -29,7 +29,7 @@ ${portfolioContext}`
       system: systemPrompt,
       messages: await convertToModelMessages(messages),
       temperature: 0.7,
-      maxTokens: 500,
+      maxOutputTokens: 500,
     })
 
     return createUIMessageStreamResponse({

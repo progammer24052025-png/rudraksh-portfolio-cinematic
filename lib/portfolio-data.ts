@@ -45,22 +45,6 @@ export const PORTFOLIO = {
       desc: 'Crafting tools and automation across platforms—web, desktop, and OS-level. Pushing boundaries of what digital products can do.',
     },
   ],
-  projects: [
-    {
-      title: "Mehta's Mobiles",
-      pitch: 'A trusted platform for mobile phones and accessories with an integrated AI shopping assistant.',
-      tags: ['E-Commerce', 'React', 'AI Shopping', 'Production'],
-      link: 'https://mehtas-mobiles-platform-v-100.vercel.app/',
-      linkLabel: 'Initialize',
-    },
-    {
-      title: 'Meet Jarvis',
-      pitch: 'A witty, bilingual AI companion that lives in the OS, not just the browser.',
-      tags: ['AI Companion', 'Automation', 'Python', 'Bilingual'],
-      link: 'https://github.com/progammer24052025-png',
-      linkLabel: 'View Source',
-    },
-  ],
   journey: {
     period: '2026 — Present',
     org: 'GSFC University',
@@ -86,8 +70,7 @@ KNOWLEDGE BASE:
 - About: Passionate about high-impact products. Combines intuition with rapid iteration to ship production-ready applications. 10+ live projects. 100% architectural ownership.
 - Skills: React, TypeScript, Node.js, Python, Gemini AI, Tailwind CSS, Vercel, Netlify, Git, OS Automation
 - Research: LLM context-window strategies and OS-integrated automation tools.
-- Project 1 — Mehta's Mobiles: E-commerce platform for mobile phones with integrated AI shopping assistant. React-based. Live at https://mehtas-mobiles-platform-v-100.vercel.app/
-- Project 2 — Meet Jarvis: Bilingual AI companion for OS automation. Python-based. GitHub: https://github.com/progammer24052025-png
+- Projects: see the PROJECTS list in the dynamic context below (synced with the site's Project Labs section).
 - Stats: 10+ live deployments | 100% architectural ownership | 100% production-ready code | 2+ years in tech
 - Three pillars: Full Ownership (every decision from architecture to deployment is his), Smart Integration (building intelligent features thoughtfully), System Design (crafting tools across web, desktop, and OS-level).
 - Journey: Built 10+ projects with full ownership | Launched Mehta's Mobiles | Active in open source and community projects

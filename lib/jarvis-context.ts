@@ -1,4 +1,5 @@
 import { PORTFOLIO } from './portfolio-data'
+import { GITHUB_USER, PROJECTS } from './projects'
 
 /**
  * Extracts and formats all portfolio content for Jarvis context
@@ -16,7 +17,6 @@ export function getJarvisContext(): string {
     skills,
     stats,
     pillars,
-    projects,
     journey,
   } = PORTFOLIO
 
@@ -28,12 +28,18 @@ export function getJarvisContext(): string {
     .map((p) => `${p.num}. ${p.title}: ${p.desc}`)
     .join('\n')
 
-  const formattedProjects = projects
-    .map(
-      (p) =>
-        `- ${p.title}: ${p.pitch}\n  Tags: ${p.tags.join(', ')}\n  Link: ${p.link}`,
-    )
-    .join('\n')
+  const formattedProjects = PROJECTS.map((p) =>
+    [
+      `- ${p.title}${p.featured ? ' (featured)' : ''}: ${p.tagline}`,
+      p.problem && `  Problem: ${p.problem}`,
+      p.built && `  Built: ${p.built.join('; ')}`,
+      `  Stack: ${p.stack.join(', ')}`,
+      p.live && `  Live: ${p.live}`,
+      `  Code: https://github.com/${GITHUB_USER}/${p.repo}`,
+    ]
+      .filter(Boolean)
+      .join('\n'),
+  ).join('\n')
 
   const formattedJourneyPoints = journey.points.join('\n- ')
 
