@@ -142,3 +142,17 @@
 .animate-marquee {
   animation: marquee 30s linear infinite;
 }
+
+/* Respect the OS "reduce motion" setting for CSS-driven loops */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-marquee,
+  .animate-caret,
+  .animate-pulse,
+  .animate-ping,
+  .animate-bounce {
+    animation: none !important;
+  }
+}
