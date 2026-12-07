@@ -14,7 +14,7 @@ export const PORTFOLIO = {
   /** Put your CV at public/resume.pdf and set this to '/resume.pdf' to show the download buttons. */
   resume: '',
   about:
-    "I'm a first-year CSE student at GSFC University who learns by shipping. Since 2025 I've built AI tools for law enforcement, a Windows voice assistant with its own installer, and online stores for two local businesses in Vadodara. I own each one end to end: the idea, the design, the code and the deployment.",
+    "I'm a first-year CSE student at GSFC University who learns by shipping. Since 2025 I've built AI tools for law enforcement, a Windows voice assistant with its own installer, and online stores for three local businesses in Vadodara and Surat. I own each one end to end: the idea, the design, the code and the deployment.",
   research:
     'Right now: retrieval (RAG) memory that keeps an assistant’s token use bounded however much it knows, and voice-first desktop automation that people without a terminal can use.',
   skills: [
@@ -83,7 +83,7 @@ export const PORTFOLIO = {
     {
       title: 'Full-stack web apps',
       desc: 'Auth, databases, real-time messaging and payments, deployed and running on the open web.',
-      proof: ['rudraksh-collection-app', 'Family-Chat', 'Career_Profile', 'Quick-bite'],
+      proof: ['rudraksh-collection-app', 'Shubh-Sajawat', 'Family-Chat', 'Career_Profile', 'Quick-bite'],
     },
     {
       title: 'Desktop assistants',
@@ -93,7 +93,7 @@ export const PORTFOLIO = {
     {
       title: 'Tools for local businesses',
       desc: 'Offline-first, Gujarati-friendly tools for shops and professionals who can’t afford SaaS subscriptions.',
-      proof: ['Advocate-Pro', 'rudraksh-collection-app', 'mehtas-mobiles-platform-v-1-0-0'],
+      proof: ['Advocate-Pro', 'rudraksh-collection-app', 'Shubh-Sajawat', 'mehtas-mobiles-platform-v-1-0-0'],
     },
   ],
   /**
@@ -105,6 +105,7 @@ export const PORTFOLIO = {
     { date: '2026', title: 'Began BTech CSE at GSFC University', kind: 'Education' },
     { date: '2026-06', title: 'KANADSHIELD26 hackathon: built CrimeGPT 2.0 for Gujarat Police', kind: 'Hackathon' },
     { date: '2026-11', title: 'Released Jarvis v1.0.2, a one-click Windows installer', kind: 'Release' },
+    { date: '2026-12', title: 'Launched Shubh Sajawat, a festive décor catalogue for a Surat shop', kind: 'Release' },
   ],
 }
 

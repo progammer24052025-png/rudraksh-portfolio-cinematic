@@ -99,6 +99,26 @@ export const PROJECTS: CuratedProject[] = [
     },
   },
   {
+    repo: 'Shubh-Sajawat',
+    title: 'Shubh Sajawat',
+    tagline: 'Festive décor catalogue for a Surat shop: retail, wholesale and event décor, ordered on WhatsApp.',
+    categories: ['Full-Stack'],
+    stack: ['Next.js 16', 'TypeScript', 'Tailwind CSS', 'Firebase Auth', 'Realtime DB', 'Vercel'],
+    live: 'https://shubh-sajawat.vercel.app',
+    featured: true,
+    problem:
+      'A festive decoration shop takes orders on WhatsApp and needed a catalogue customers can browse, without a payment gateway or monthly fees.',
+    built: [
+      'Catalogue with search, retail/wholesale filters and a one-tap WhatsApp enquiry list',
+      'Staff admin panel: products, photos, gallery, enquiries and festival banners',
+      'Photos compressed in the browser and served from the Vercel CDN, with instant cache refresh. Lighthouse 100 for SEO and accessibility',
+    ],
+    images: {
+      desktop: '/projects/shubh-sajawat/desktop.jpg',
+      mobile: '/projects/shubh-sajawat/mobile.jpg',
+    },
+  },
+  {
     repo: 'Advocate-Pro',
     title: 'Advocate Pro',
     tagline: 'An offline-first legal practice manager for Gujarati advocates.',

@@ -20,8 +20,8 @@ export async function Work() {
             PROJECT LABS<span className="text-primary">_</span>
           </h2>
           <p className="mt-4 max-w-xl text-pretty text-sm leading-relaxed text-muted-foreground">
-            Real products with real users in mind: police paperwork, a Windows assistant, and two local
-            stores in Vadodara. Every screenshot below is the live app.
+            Real products with real users in mind: police paperwork, a Windows assistant, and stores for
+            local shops in Vadodara and Surat. Every screenshot below is the live app.
           </p>
           <div className="mt-8 flex flex-wrap gap-x-10 gap-y-3 text-xs tracking-[0.25em]">
             {totalRepos > 0 && (

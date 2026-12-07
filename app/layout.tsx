@@ -32,7 +32,7 @@ export const metadata: Metadata = {
   description: DESCRIPTION,
   authors: [{ name: PORTFOLIO.name, url: PORTFOLIO.github }],
   creator: PORTFOLIO.name,
-  keywords: ['Rudraksh Patel', 'portfolio', 'full-stack developer', 'AI developer', 'Next.js', 'React', 'GSFC University', 'Vadodara'],
+  keywords: ['Rudraksh Patel', 'portfolio', 'full-stack developer', 'AI developer', 'Next.js', 'React', 'GSFC University', 'Vadodara', 'Surat'],
   alternates: { canonical: '/' },
   openGraph: {
     type: 'website',
