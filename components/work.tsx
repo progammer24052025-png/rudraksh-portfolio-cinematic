@@ -1,56 +1,28 @@
 import { getPortfolioProjects } from '@/lib/github'
 import { GITHUB_USER } from '@/lib/projects'
-import { FeaturedProject } from './featured-project'
+import { ProjectDeck } from './project-deck'
 import { ProjectGrid } from './project-grid'
+import { SectionHeading } from './section-heading'
 
 // Formatted on the server so client and server render the same string.
 const monthYear = (iso: string | null) =>
   iso ? new Date(iso).toLocaleDateString('en-IN', { month: 'short', year: 'numeric', timeZone: 'Asia/Kolkata' }) : null
 
 export async function Work() {
-  const { featured, grid, extras, totalRepos } = await getPortfolioProjects()
-  const liveCount = [...featured, ...grid].filter((p) => p.live).length
+  const { featured, grid, extras } = await getPortfolioProjects()
 
   return (
-    <section id="labs" className="relative">
-      <div className="mx-auto max-w-7xl px-5 py-24 md:px-10 md:py-32">
-        <div>
-          <span className="text-xs tracking-[0.3em] text-primary">SHIPPED WORK · SYNCED FROM GITHUB</span>
-          <h2 className="mt-2 font-display text-6xl text-foreground md:text-8xl">
-            PROJECT LABS<span className="text-primary">_</span>
-          </h2>
-          <p className="mt-4 max-w-xl text-pretty text-sm leading-relaxed text-muted-foreground">
-            Real products with real users in mind: police paperwork, a Windows assistant, and stores for
-            local shops in Vadodara and Surat. Every screenshot below is the live app.
-          </p>
-          <div className="mt-8 flex flex-wrap gap-x-10 gap-y-3 text-xs tracking-[0.25em]">
-            {totalRepos > 0 && (
-              <p className="flex items-baseline gap-2">
-                <span className="font-display text-3xl tracking-normal text-primary">{totalRepos}</span>
-                <span className="text-muted-foreground">PUBLIC REPOS</span>
-              </p>
-            )}
-            <p className="flex items-baseline gap-2">
-              <span className="font-display text-3xl tracking-normal text-primary">{liveCount}</span>
-              <span className="text-muted-foreground">LIVE PROJECTS</span>
-            </p>
-            <a
-              href={`https://github.com/${GITHUB_USER}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="self-center text-foreground/80 underline-offset-4 hover:text-primary hover:underline"
-            >
-              VIEW GITHUB PROFILE ↗
-            </a>
-          </div>
-        </div>
+    <section id="projects" aria-labelledby="projects-title" className="relative pb-20 pt-10 md:pb-28">
+      <ProjectDeck
+        projects={featured.map((p) => ({ ...p, updated: monthYear(p.pushedAt) }))}
+        header={
+          <SectionHeading eyebrow="Featured works" title="Projects" id="projects-title">
+            Real products for real people. Every screenshot is the live app.
+          </SectionHeading>
+        }
+      />
 
-        <div className="mt-16">
-          {featured.map((p, i) => (
-            <FeaturedProject key={p.repo} project={p} index={i} updated={monthYear(p.pushedAt)} />
-          ))}
-        </div>
-
+      <div className="mx-auto max-w-6xl px-3 md:px-6">
         <ProjectGrid
           // Projects with a real screenshot lead; source-only repos follow.
           projects={[...grid]
@@ -58,6 +30,16 @@ export async function Work() {
             .map((p) => ({ ...p, updated: monthYear(p.pushedAt) }))}
           extras={extras.map((r) => ({ ...r, updated: monthYear(r.pushedAt) ?? '' }))}
         />
+        <p className="mt-10 text-center">
+          <a
+            href={`https://github.com/${GITHUB_USER}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-[11px] font-semibold tracking-[0.25em] text-foreground/80 underline-offset-4 hover:text-primary hover:underline"
+          >
+            VIEW EVERYTHING ON GITHUB ↗
+          </a>
+        </p>
       </div>
     </section>
   )

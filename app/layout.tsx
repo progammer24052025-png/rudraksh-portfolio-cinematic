@@ -1,10 +1,11 @@
 import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
-import { Anton, Space_Grotesk, Great_Vibes } from 'next/font/google'
+import { Archivo_Black, Space_Grotesk } from 'next/font/google'
 import './globals.css'
 import { PORTFOLIO } from '@/lib/portfolio-data'
 
-const anton = Anton({
+// Heavy, wide display face for headings (closest free match to the reference look)
+const display = Archivo_Black({
   weight: '400',
   subsets: ['latin'],
   variable: '--font-heading',
@@ -13,12 +14,6 @@ const anton = Anton({
 const spaceGrotesk = Space_Grotesk({
   subsets: ['latin'],
   variable: '--font-body',
-})
-
-const greatVibes = Great_Vibes({
-  weight: '400',
-  subsets: ['latin'],
-  variable: '--font-cursive',
 })
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://rudraksh-portfolio-cinematic.vercel.app'
@@ -61,7 +56,7 @@ const personJsonLd = {
 
 export const viewport: Viewport = {
   colorScheme: 'dark',
-  themeColor: '#101210',
+  themeColor: '#120b0b',
 }
 
 export default function RootLayout({
@@ -72,8 +67,17 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`bg-background ${anton.variable} ${spaceGrotesk.variable} ${greatVibes.variable}`}
+      className={`bg-background ${display.variable} ${spaceGrotesk.variable}`}
+      suppressHydrationWarning
     >
+      <head>
+        {/* Skip the intro on repeat visits in this session, before first paint */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: "try{if(sessionStorage.getItem('intro-seen'))document.documentElement.classList.add('intro-seen')}catch(e){}",
+          }}
+        />
+      </head>
       <body className="antialiased font-sans">
         <script
           type="application/ld+json"

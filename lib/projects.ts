@@ -195,14 +195,6 @@ export const PROJECTS: CuratedProject[] = [
     images: {},
   },
   {
-    repo: 'Quick-bite',
-    title: 'Quick Bite',
-    tagline: 'Food delivery system with customer, driver and admin apps and live GPS tracking.',
-    categories: ['Full-Stack'],
-    stack: ['Firebase', 'PHP', 'Leaflet', 'Razorpay'],
-    images: {},
-  },
-  {
     repo: 'streamx-platform',
     title: 'StreamX',
     tagline: 'Streaming-style browsing UI with filtering, modals and a splash loader.',
@@ -232,4 +224,9 @@ export const HIDDEN_REPOS = new Set([
   'stream-x',
   'Crime-GPT-V2',
   'Scam-Radar-India_V-1',
+  // README-only repos (no code yet): add back once their code is pushed
+  'Quick-bite',
+  'VidCraftAi',
+  'AuraConnect',
+  'DreamScape-V-1.0.0-',
 ])

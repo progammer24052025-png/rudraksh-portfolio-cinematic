@@ -20,10 +20,10 @@ export function ProjectGrid({ projects, extras }: { projects: GridProject[]; ext
   )
 
   return (
-    <div className="border-t border-border pt-20">
+    <div className="pt-16 md:pt-24">
       <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-        <h3 className="font-display text-4xl text-foreground md:text-6xl">
-          MORE BUILDS<span className="text-primary">_</span>
+        <h3 className="font-display text-2xl text-foreground md:text-4xl">
+          MORE BUILDS<span className="text-primary">.</span>
         </h3>
         <div role="group" aria-label="Filter projects" className="flex flex-wrap gap-2">
           {available.map((f) => (
@@ -32,9 +32,9 @@ export function ProjectGrid({ projects, extras }: { projects: GridProject[]; ext
               type="button"
               onClick={() => setFilter(f)}
               aria-pressed={filter === f}
-              className={`border px-3 py-1.5 text-[11px] tracking-[0.2em] transition-colors ${
+              className={`rounded-full border px-3.5 py-1.5 text-[11px] tracking-[0.2em] transition-colors ${
                 filter === f
-                  ? 'border-primary bg-primary text-primary-foreground'
+                  ? 'border-primary bg-primary-strong text-primary-foreground'
                   : 'border-border text-muted-foreground hover:border-primary hover:text-primary'
               }`}
             >
@@ -54,7 +54,7 @@ export function ProjectGrid({ projects, extras }: { projects: GridProject[]; ext
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.96 }}
               transition={{ duration: 0.35 }}
-              className="group relative flex flex-col border border-border bg-card/60 transition-colors hover:border-primary"
+              className="group glass relative flex flex-col overflow-hidden rounded-2xl transition-colors hover:border-primary/60"
             >
               <div className="relative aspect-[16/10] overflow-hidden border-b border-border bg-secondary">
                 {p.images.desktop ? (
@@ -69,7 +69,7 @@ export function ProjectGrid({ projects, extras }: { projects: GridProject[]; ext
                   // No live build to screenshot: show the real tech, not a stock image
                   <div className="flex h-full flex-col justify-between p-5">
                     <span className="text-[10px] tracking-[0.3em] text-primary">SOURCE ONLY</span>
-                    <div className="flex flex-wrap gap-x-3 gap-y-1 font-display text-2xl leading-tight text-foreground/50">
+                    <div className="flex flex-wrap gap-x-3 gap-y-1 font-display text-lg leading-tight text-foreground/50">
                       {p.stack.map((s) => (
                         <span key={s}>{s.toUpperCase()}</span>
                       ))}
@@ -79,7 +79,7 @@ export function ProjectGrid({ projects, extras }: { projects: GridProject[]; ext
               </div>
               <div className="flex flex-1 flex-col gap-3 p-5">
                 <div className="flex items-start justify-between gap-3">
-                  <h4 className="font-display text-2xl text-foreground transition-colors group-hover:text-primary">
+                  <h4 className="font-display text-lg text-foreground transition-colors group-hover:text-primary">
                     {p.title.toUpperCase()}
                   </h4>
                   {p.stars > 0 && (
@@ -123,7 +123,7 @@ export function ProjectGrid({ projects, extras }: { projects: GridProject[]; ext
       {extras.length > 0 && (
         <div className="mt-16">
           <h4 className="text-xs tracking-[0.3em] text-primary">ALSO ON GITHUB</h4>
-          <ul className="mt-4 divide-y divide-border border-y border-border">
+          <ul className="glass mt-4 divide-y divide-white/10 rounded-2xl px-5">
             {extras.map((r) => (
               <li key={r.name}>
                 <a

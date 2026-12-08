@@ -1,96 +1,64 @@
-'use client'
-
-import { useState } from 'react'
-import Image from 'next/image'
-import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowUpRight } from 'lucide-react'
 import { PORTFOLIO } from '@/lib/portfolio-data'
 import { GITHUB_USER, PROJECTS } from '@/lib/projects'
+import { SectionHeading } from './section-heading'
 
 const byRepo = new Map(PROJECTS.map((p) => [p.repo, p]))
 
-/** Numbered "What I build" list. Every line links to the projects that prove it. */
+/** "What I do" list in the reference style: numbered glass rows, each backed by real projects. */
 export function Services() {
-  const [active, setActive] = useState<number | null>(null)
-
   return (
-    <section id="build" className="relative border-b border-border">
-      <div className="mx-auto max-w-7xl px-5 py-24 md:px-10 md:py-32">
-        <span className="text-xs tracking-[0.3em] text-primary">WHAT I BUILD</span>
-        <h2 className="mt-2 font-display text-6xl text-foreground md:text-8xl">
-          WHAT I CAN DO<span className="text-primary">_</span>
-        </h2>
+    <section id="services" aria-labelledby="services-title" className="px-3 py-20 md:px-6 md:py-28">
+      <SectionHeading eyebrow="What I do" title="Services" id="services-title" />
 
-        <ol className="mt-14 border-t border-border">
-          {PORTFOLIO.services.map((s, i) => {
-            const proof = s.proof.map((r) => byRepo.get(r)).filter((p) => p !== undefined)
-            const preview = proof.find((p) => p.images.desktop)
-            return (
-              <motion.li
-                key={s.title}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: '-60px' }}
-                transition={{ duration: 0.6, delay: i * 0.08 }}
-                onMouseEnter={() => setActive(i)}
-                onMouseLeave={() => setActive(null)}
-                className="group relative grid gap-4 border-b border-border py-8 md:grid-cols-[5rem_1fr_1fr] md:items-start md:gap-8 md:py-10"
-              >
-                <span className="font-display text-3xl text-primary md:text-5xl">
+      <ol className="mx-auto mt-12 flex max-w-4xl flex-col gap-3">
+        {PORTFOLIO.services.map((s, i) => {
+          const proof = s.proof.map((r) => byRepo.get(r)).filter((p) => p !== undefined)
+          return (
+            <li key={s.title} className="glass group rounded-2xl p-5 transition-colors hover:border-primary/50 md:p-6">
+              <div className="flex flex-col gap-4 md:flex-row md:items-center md:gap-6">
+                <span className="flex size-10 shrink-0 items-center justify-center rounded-full border border-white/10 bg-black/40 font-display text-sm text-foreground/80">
                   {String(i + 1).padStart(2, '0')}
                 </span>
-                <div>
-                  <h3 className="font-display text-4xl leading-none text-foreground transition-colors group-hover:text-primary md:text-6xl">
-                    {s.title.toUpperCase()}
-                  </h3>
-                  <p className="mt-3 max-w-md text-pretty leading-relaxed text-foreground/75">{s.desc}</p>
+                <div className="flex-1">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <h3 className="font-display text-lg text-foreground transition-colors group-hover:text-primary md:text-xl">
+                      {s.title}
+                    </h3>
+                    {i === 0 && (
+                      <span className="rounded bg-primary-strong px-1.5 py-0.5 text-[9px] font-semibold tracking-[0.15em] text-primary-foreground">
+                        SPECIALTY
+                      </span>
+                    )}
+                  </div>
+                  <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{s.desc}</p>
                 </div>
-                <div className="relative">
-                  <span className="text-[10px] tracking-[0.3em] text-muted-foreground">PROOF</span>
-                  <ul className="mt-2 flex flex-wrap gap-2">
+                <div className="md:w-64 md:text-right">
+                  <span className="text-[9px] font-semibold tracking-[0.25em] text-muted-foreground">PROOF</span>
+                  <ul className="mt-1.5 flex flex-wrap gap-1.5 md:justify-end">
                     {proof.map((p) => (
                       <li key={p.repo}>
                         <a
                           href={p.live ?? `https://github.com/${GITHUB_USER}/${p.repo}`}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="flex items-center gap-1 border border-border px-3 py-1.5 text-xs tracking-[0.15em] text-foreground/85 transition-colors hover:border-primary hover:text-primary"
+                          className="flex items-center gap-1 rounded-full border border-white/12 px-2.5 py-1 text-[11px] text-foreground/85 transition-colors hover:border-primary hover:text-primary"
                         >
-                          {p.title.toUpperCase()}
+                          {p.title}
                           <ArrowUpRight className="size-3" aria-hidden="true" />
                         </a>
                       </li>
                     ))}
                   </ul>
-
-                  {/* Hover preview: a real screenshot of the first proof project */}
-                  <AnimatePresence>
-                    {active === i && preview?.images.desktop && (
-                      <motion.div
-                        initial={{ opacity: 0, y: 12, rotate: -3 }}
-                        animate={{ opacity: 1, y: 0, rotate: -2 }}
-                        exit={{ opacity: 0, y: 12 }}
-                        transition={{ duration: 0.3 }}
-                        className="pointer-events-none absolute -top-36 right-0 z-10 hidden w-64 overflow-hidden rounded-md border border-foreground/15 shadow-2xl shadow-black/60 lg:block"
-                      >
-                        <div className="relative aspect-[16/10]">
-                          <Image
-                            src={preview.images.desktop}
-                            alt=""
-                            fill
-                            sizes="256px"
-                            className="object-cover object-top"
-                          />
-                        </div>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
                 </div>
-              </motion.li>
-            )
-          })}
-        </ol>
-      </div>
+              </div>
+            </li>
+          )
+        })}
+      </ol>
+      <p className="mx-auto mt-6 max-w-4xl text-center text-xs text-muted-foreground">
+        Open to internships and full-time roles. Every service above links to work that is live today.
+      </p>
     </section>
   )
 }

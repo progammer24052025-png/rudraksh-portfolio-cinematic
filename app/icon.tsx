@@ -14,7 +14,7 @@ export default function Icon() {
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
-          background: '#0e110f',
+          background: '#0e0909',
           borderRadius: 14,
           color: '#f3f0e6',
           fontSize: 42,
@@ -22,7 +22,7 @@ export default function Icon() {
           fontFamily: 'sans-serif',
         }}
       >
-        R<span style={{ color: '#2fd39b' }}>.</span>
+        R<span style={{ color: '#e5262f' }}>.</span>
       </div>
     ),
     size,

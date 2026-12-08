@@ -73,6 +73,39 @@ export const PORTFOLIO = {
       ],
     },
   ],
+  /**
+   * "Technical skills" cards. The badge counts the projects whose stack
+   * mentions one of the `match` terms, so every claim is backed by real work.
+   */
+  skillCards: [
+    { title: 'Full-stack web apps', stack: 'React · Next.js · TypeScript', match: ['react', 'next.js', 'typescript'] },
+    { title: 'Backend & APIs', stack: 'Node.js · Express · FastAPI', match: ['node.js', 'express', 'fastapi'] },
+    { title: 'Databases', stack: 'Firebase · MongoDB · PostgreSQL', match: ['firebase', 'realtime db', 'mongodb', 'postgresql', 'supabase'] },
+    { title: 'AI-powered apps', stack: 'Gemini · LangChain · Groq · RAG', match: ['gemini', 'langchain', 'groq', 'faiss', 'ai assistant'] },
+    { title: 'Desktop & automation', stack: 'Python · PowerShell · Kotlin', match: ['python', 'powershell', 'kotlin'] },
+    { title: 'Real-time & offline', stack: 'Socket.io · PWA · IndexedDB', match: ['socket.io', 'pwa', 'indexeddb'] },
+  ],
+  /** Logo grid. `icon` is a file in public/icons (simple-icons, CC0). */
+  stack: [
+    { name: 'Next.js', icon: 'nextdotjs' },
+    { name: 'React', icon: 'react' },
+    { name: 'TypeScript', icon: 'typescript' },
+    { name: 'JavaScript', icon: 'javascript' },
+    { name: 'Python', icon: 'python' },
+    { name: 'FastAPI', icon: 'fastapi' },
+    { name: 'Node.js', icon: 'nodedotjs' },
+    { name: 'Express', icon: 'express' },
+    { name: 'Firebase', icon: 'firebase' },
+    { name: 'MongoDB', icon: 'mongodb' },
+    { name: 'Supabase', icon: 'supabase' },
+    { name: 'Tailwind CSS', icon: 'tailwindcss' },
+    { name: 'Gemini', icon: 'googlegemini' },
+    { name: 'LangChain', icon: 'langchain' },
+    { name: 'Socket.io', icon: 'socketdotio' },
+    { name: 'Razorpay', icon: 'razorpay' },
+    { name: 'Vercel', icon: 'vercel' },
+    { name: 'Git', icon: 'git' },
+  ],
   /** Numbered "What I build" list. `proof` = repo names from lib/projects.ts. */
   services: [
     {
@@ -83,7 +116,7 @@ export const PORTFOLIO = {
     {
       title: 'Full-stack web apps',
       desc: 'Auth, databases, real-time messaging and payments, deployed and running on the open web.',
-      proof: ['rudraksh-collection-app', 'Shubh-Sajawat', 'Family-Chat', 'Career_Profile', 'Quick-bite'],
+      proof: ['rudraksh-collection-app', 'Shubh-Sajawat', 'Family-Chat', 'Career_Profile'],
     },
     {
       title: 'Desktop assistants',

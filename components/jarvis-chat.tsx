@@ -119,7 +119,7 @@ export function JarvisChat({ initialOpen = false }: { initialOpen?: boolean }) {
                       key={message.id}
                       className={`max-w-[85%] rounded-lg px-3.5 py-2.5 text-sm leading-relaxed ${
                         message.role === 'user'
-                          ? 'self-end bg-primary text-primary-foreground'
+                          ? 'self-end bg-primary-strong text-primary-foreground'
                           : 'self-start bg-muted text-foreground'
                       }`}
                     >
@@ -181,7 +181,7 @@ export function JarvisChat({ initialOpen = false }: { initialOpen?: boolean }) {
               <button
                 type="submit"
                 disabled={(status !== 'ready' && status !== 'error') || !input.trim()}
-                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground transition hover:opacity-90 disabled:opacity-40"
+                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary-strong text-primary-foreground transition hover:opacity-90 disabled:opacity-40"
                 aria-label="Send message"
               >
                 <Send className="h-4 w-4" aria-hidden="true" />
