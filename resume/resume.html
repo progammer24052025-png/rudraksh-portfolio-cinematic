@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Rudraksh Patel – Resume</title>
+<!--
+  Source for public/resume.pdf: the designed resume, for people (site download, email, interviews).
+  Still one column of real text in reading order, so it parses if uploaded; for strict job portals
+  use resume-ats.html (plain). Same facts in both: keep them in sync.
+  Rebuild both:  node resume/build.mjs
+  Rule: only claims a recruiter can verify from GitHub or a live link.
+-->
+<style>
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root { --red: #c8102e; --ink: #17171a; --muted: #5b5b63; --line: #e4e4e8; --chip: #f3f3f5; }
+  body {
+    width: 210mm; min-height: 297mm;
+    font-family: 'Segoe UI', Calibri, Arial, sans-serif; font-size: 9.1pt; line-height: 1.34; color: var(--ink);
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  a { color: inherit; text-decoration: none; }
+  b { font-weight: 700; }
+  .display { font-family: Bahnschrift, 'Segoe UI', Arial, sans-serif; }
+
+  /* Header band */
+  header {
+    position: relative; background: #121215; color: #fff; padding: 8.5mm 13mm 6.5mm;
+    background-image: radial-gradient(120% 160% at 100% 0%, rgba(200, 16, 46, 0.38), transparent 55%);
+  }
+  header::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 1.4mm; background: linear-gradient(90deg, var(--red), #ff4d5e 60%, var(--red)); }
+  .top { display: flex; justify-content: space-between; align-items: flex-end; gap: 6mm; }
+  h1 { font-size: 29pt; font-weight: 700; letter-spacing: 1.2px; line-height: 0.95; text-transform: uppercase; white-space: nowrap; }
+  h1 span { color: var(--red); }
+  .title { margin-top: 2mm; font-size: 10.4pt; font-weight: 600; letter-spacing: 0.4px; color: #ff6b7a; white-space: nowrap; }
+  .contact { display: grid; row-gap: 1.1mm; font-size: 8.5pt; color: #d6d6dc; text-align: right; white-space: nowrap; }
+  .contact a { display: inline-flex; align-items: center; justify-content: flex-end; gap: 1.6mm; }
+  .contact svg { width: 3.1mm; height: 3.1mm; fill: #ff6b7a; flex: none; }
+
+  /* Impact strip */
+  .impact { display: flex; margin: 4.2mm 13mm 0; border: 0.6px solid var(--line); border-radius: 2.4mm; overflow: hidden; }
+  .impact div { flex: 1; padding: 2.2mm 3mm 2mm; border-left: 0.6px solid var(--line); }
+  .impact div:first-child { border-left: 0; }
+  .impact .n { display: block; font-family: Bahnschrift, 'Segoe UI', sans-serif; font-size: 17pt; font-weight: 700; line-height: 1; color: var(--red); }
+  .impact .t { display: block; margin-top: 0.9mm; font-size: 7.8pt; line-height: 1.2; color: var(--muted); }
+
+  main { padding: 0 13mm; }
+  section { margin-top: 3.2mm; }
+  h2 {
+    display: flex; align-items: center; gap: 2.2mm; margin-bottom: 1.8mm;
+    font-family: Bahnschrift, 'Segoe UI', sans-serif; font-size: 10.6pt; font-weight: 700; letter-spacing: 1.6px; text-transform: uppercase;
+  }
+  h2::before { content: ''; width: 2.2mm; height: 2.2mm; background: var(--red); transform: rotate(45deg); flex: none; }
+  h2::after { content: ''; flex: 1; height: 0.6px; background: var(--line); }
+
+  .entry { position: relative; padding-left: 3.6mm; margin-bottom: 2.1mm; break-inside: avoid; }
+  .entry::before { content: ''; position: absolute; left: 0; top: 1mm; bottom: 0.6mm; width: 0.7mm; border-radius: 1mm; background: linear-gradient(var(--red), rgba(200, 16, 46, 0.1)); }
+  .entry:last-child { margin-bottom: 0; }
+  .row { display: flex; justify-content: space-between; align-items: baseline; gap: 4mm; }
+  .name { font-size: 10.2pt; font-weight: 700; }
+  .name .what { font-weight: 400; color: var(--muted); font-size: 8.9pt; }
+  .when { white-space: nowrap; font-size: 8.3pt; font-weight: 600; color: var(--red); }
+  .when a { border-bottom: 0.6px solid currentColor; }
+  .sub { font-size: 8.6pt; color: var(--muted); font-style: italic; }
+  .chips { display: flex; flex-wrap: wrap; gap: 1.1mm; margin-top: 0.9mm; }
+  .chips span { font-size: 7.4pt; font-weight: 600; color: #3a3a40; background: var(--chip); border: 0.5px solid #e0e0e5; border-radius: 1.2mm; padding: 0.15mm 1.5mm; }
+  ul { margin: 1mm 0 0 3.6mm; }
+  li { margin-bottom: 0.5mm; padding-left: 0.5mm; }
+  li::marker { color: var(--red); font-size: 8pt; }
+
+  .skills { display: grid; grid-template-columns: 27mm 1fr; row-gap: 1.2mm; align-items: baseline; }
+  .skills dt { font-weight: 700; font-size: 8.7pt; }
+  .skills dd .chips { margin-top: 0; }
+</style>
+</head>
+<body>
+  <header>
+    <div class="top">
+      <div>
+        <h1 class="display">Rudraksh <span>Patel</span></h1>
+        <div class="title">Full-Stack Developer &nbsp;·&nbsp; AI Builder &nbsp;·&nbsp; B.Tech CSE</div>
+      </div>
+      <div class="contact">
+        <a href="mailto:progammer.24052025@gmail.com">progammer.24052025@gmail.com
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5.5A1.5 1.5 0 0 1 3.5 4h17A1.5 1.5 0 0 1 22 5.5v13a1.5 1.5 0 0 1-1.5 1.5h-17A1.5 1.5 0 0 1 2 18.5v-13Zm2.3.5 7.7 6 7.7-6H4.3ZM20 7.6l-8 6.2-8-6.2V18h16V7.6Z"/></svg></a>
+        <a href="https://rudraksh-portfolio-cinematic.vercel.app">rudraksh-portfolio-cinematic.vercel.app
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm6.9 6h-3a15.7 15.7 0 0 0-1.3-3.9A8 8 0 0 1 18.9 8ZM12 4.1c.8 1.1 1.5 2.4 1.9 3.9h-3.8c.4-1.5 1.1-2.8 1.9-3.9ZM4.3 14a8 8 0 0 1 0-4h3.4a16.5 16.5 0 0 0 0 4H4.3Zm.8 2h3a15.7 15.7 0 0 0 1.3 3.9A8 8 0 0 1 5.1 16ZM8 8H5.1a8 8 0 0 1 4.3-3.9A15.7 15.7 0 0 0 8 8Zm4 11.9c-.8-1.1-1.5-2.4-1.9-3.9h3.8c-.4 1.5-1.1 2.8-1.9 3.9Zm2.3-5.9H9.7a14.6 14.6 0 0 1 0-4h4.6a14.6 14.6 0 0 1 0 4Zm.3 5.9a15.7 15.7 0 0 0 1.3-3.9h3a8 8 0 0 1-4.3 3.9Zm1.7-5.9a16.5 16.5 0 0 0 0-4h3.4a8 8 0 0 1 0 4h-3.4Z"/></svg></a>
+        <a href="https://github.com/progammer24052025-png">github.com/progammer24052025-png
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.12c-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.72-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .96-.31 3.16 1.18a11 11 0 0 1 5.76 0c2.19-1.49 3.15-1.18 3.15-1.18.63 1.59.23 2.76.12 3.05.74.81 1.18 1.83 1.18 3.09 0 4.42-2.7 5.39-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg></a>
+        <a href="https://www.linkedin.com/in/rudraksh-patel-a07958364">linkedin.com/in/rudraksh-patel-a07958364
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45Z"/></svg></a>
+      </div>
+    </div>
+  </header>
+
+  <div class="impact">
+    <div><span class="n">30</span><span class="t">public GitHub repositories since Aug 2025</span></div>
+    <div><span class="n">8</span><span class="t">web apps deployed and live</span></div>
+    <div><span class="n">3</span><span class="t">local businesses given online stores</span></div>
+    <div><span class="n">100</span><span class="t">Lighthouse SEO &amp; accessibility score</span></div>
+  </div>
+
+  <main>
+    <section>
+      <h2>Education</h2>
+      <div class="entry">
+        <div class="row"><div class="name">B.Tech, Computer Science &amp; Engineering <span class="what">· GSFC University, Vadodara</span></div><div class="when">2026 – 2030 (expected)</div></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Experience</h2>
+      <div class="entry">
+        <div class="row"><div class="name">Independent Full-Stack Developer <span class="what">· Self-employed</span></div><div class="when">Aug 2025 – Present</div></div>
+        <div class="sub">Web apps for local businesses in Vadodara &amp; Surat, Gujarat</div>
+        <div class="chips"><span>Next.js</span><span>TypeScript</span><span>Firebase</span><span>Tailwind CSS</span><span>Vercel</span><span>Cloudflare Workers</span></div>
+        <ul>
+          <li>Delivered online stores for <b>3 local businesses</b> (clothing, mobile phones, festive décor), giving shops with no tech staff their own catalogue and admin panel without a paid SaaS store subscription.</li>
+          <li>Achieved a <b>Lighthouse score of 100</b> for SEO and accessibility on the Shubh Sajawat catalogue by compressing photos in the browser, serving them from the Vercel CDN and refreshing the cache instantly from the admin panel.</li>
+          <li>Gave a WhatsApp-based décor shop a searchable retail/wholesale catalogue with a <b>one-tap WhatsApp enquiry list</b> and a staff panel for products, gallery, enquiries and festival banners.</li>
+          <li>Secured the Rudraksh Collection console with <b>phone-OTP, Google and email sign-in</b> (Firebase Auth), backed by seed scripts and an end-to-end smoke test; added an <b>AI shopping assistant</b> to every page of the Mehta’s Mobiles store.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Projects</h2>
+      <div class="entry">
+        <div class="row"><div class="name">CrimeGPT 2.0 <span class="what">· AI legal-document platform for Gujarat Police</span></div><div class="when"><a href="https://crime-gpt-gamma.vercel.app">Live demo</a> · Jun 2026</div></div>
+        <div class="chips"><span>TypeScript</span><span>React</span><span>Gemini API</span><span>KANADSHIELD26 Hackathon project</span></div>
+        <ul>
+          <li>Generates <b>10 court-ready documents</b> (FIR, Chargesheet, Remand, Panchanama, LERS…) aligned with BNSS 2023 from <b>one shared case-data pool</b>, so officers enter victim, accused and incident details once instead of per document.</li>
+        </ul>
+      </div>
+      <div class="entry">
+        <div class="row"><div class="name">Jarvis <span class="what">· Voice-first AI assistant for Windows</span></div><div class="when"><a href="https://github.com/progammer24052025-png/Jarvis-Advance-V-1.0.0/releases/latest">v1.0.2 release</a> · Nov 2026</div></div>
+        <div class="chips"><span>Python</span><span>Gemini API</span><span>PowerShell</span><span>MSI installer</span></div>
+        <ul>
+          <li>Real-time, interruptible voice control of a PC’s apps, files, web research and reminders; answers only its owner, keeps data on the device and confirms before risky actions.</li>
+          <li>Cut setup from a developer-only Python install to a <b>one-click MSI installer with an 8-step guided wizard</b> that non-technical users can run.</li>
+        </ul>
+      </div>
+      <div class="entry">
+        <div class="row"><div class="name">Advocate Pro <span class="what">· Offline-first practice manager for Gujarati advocates</span></div><div class="when"><a href="https://advocate-pro-pi.vercel.app">Live demo</a></div></div>
+        <div class="chips"><span>JavaScript</span><span>PWA</span><span>IndexedDB</span><span>Voice input</span></div>
+        <ul>
+          <li>Works with <b>no internet after the first load</b>: case library, hearing calendar, fee tracker, receipts and <b>13 official legal templates</b> (Vakalatnama, Bail Application, Plaint…) behind a step-by-step wizard.</li>
+        </ul>
+      </div>
+      <div class="entry">
+        <div class="row"><div class="name">J.A.R.V.I.S 2.0 <span class="what">· Web AI assistant with long-term memory</span></div><div class="when"><a href="https://github.com/progammer24052025-png/Jarvis-V-2.0">Source code</a></div></div>
+        <div class="chips"><span>FastAPI</span><span>LangChain</span><span>FAISS</span><span>Groq</span></div>
+        <ul>
+          <li>Implemented <b>RAG memory</b> on a FAISS vector store so the prompt stays a bounded size however much the assistant knows, plus live web search and streamed speech.</li>
+        </ul>
+      </div>
+      <div class="entry">
+        <div class="row"><div class="name">Cinematic Developer Portfolio <span class="what">· Live GitHub-powered portfolio</span></div><div class="when"><a href="https://rudraksh-portfolio-cinematic.vercel.app">Live site</a></div></div>
+        <div class="chips"><span>Next.js</span><span>TypeScript</span><span>WebGL2</span><span>GitHub REST API</span></div>
+        <ul>
+          <li>Wrote a raymarched <b>WebGL2 shader</b> with verlet-rope physics and a 3D scroll-driven carousel; stats load live from GitHub (ISR), with a rate-limited contact API and a grounded AI chat assistant.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Technical Skills</h2>
+      <dl class="skills">
+        <dt>Languages</dt><dd><div class="chips"><span>TypeScript</span><span>JavaScript</span><span>Python</span><span>Kotlin</span><span>SQL</span><span>HTML/CSS</span></div></dd>
+        <dt>Frameworks</dt><dd><div class="chips"><span>React</span><span>Next.js</span><span>Node.js</span><span>Express</span><span>FastAPI</span><span>Tailwind CSS</span><span>Socket.io</span><span>LangChain</span></div></dd>
+        <dt>Data &amp; Cloud</dt><dd><div class="chips"><span>Firebase</span><span>MongoDB</span><span>PostgreSQL / Supabase</span><span>Vercel</span><span>Cloudflare Workers</span></div></dd>
+        <dt>AI &amp; Tools</dt><dd><div class="chips"><span>Gemini API</span><span>Groq</span><span>RAG (FAISS)</span><span>Git &amp; GitHub</span><span>PWA / IndexedDB</span><span>WebGL</span><span>PowerShell</span></div></dd>
+      </dl>
+    </section>
+
+  </main>
+</body>
+</html>

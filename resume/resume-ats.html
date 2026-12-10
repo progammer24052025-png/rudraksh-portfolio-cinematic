@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Rudraksh Patel – Resume</title>
+<!--
+  Source for public/resume.pdf.
+  Format: the standard software-engineering layout ("Jake's Resume" style): one page, one column,
+  reverse-chronological, small-caps section rules, title/date and subtitle/location rows,
+  bullets written as "did X, measured by Y, by doing Z". Real text only, no tables or images (ATS-safe).
+  Rebuild:  node resume/build.mjs
+  Rule: only claims a recruiter can verify from GitHub or a live link.
+-->
+<style>
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    width: 210mm; min-height: 297mm; padding: 11mm 14mm 10mm;
+    font-family: Cambria, 'Times New Roman', Georgia, serif; font-size: 10.2pt; line-height: 1.26; color: #000;
+  }
+  a { color: inherit; text-decoration: none; }
+  u { text-underline-offset: 1.5px; text-decoration-thickness: 0.5px; }
+
+  header { text-align: center; }
+  h1 { font-size: 23pt; font-weight: 700; font-variant: small-caps; letter-spacing: 0.6px; line-height: 1.05; }
+  .contact { margin-top: 1.4mm; font-size: 9.6pt; }
+  .contact .sep { margin: 0 1.6mm; }
+
+  section { margin-top: 3.4mm; }
+  h2 {
+    font-size: 12pt; font-weight: 400; font-variant: small-caps; letter-spacing: 0.3px;
+    border-bottom: 0.7px solid #000; padding-bottom: 0.3mm; margin-bottom: 1.4mm;
+  }
+  .entry { margin: 0 0 1.6mm 2.2mm; }
+  .entry:last-child { margin-bottom: 0; }
+  .row { display: flex; justify-content: space-between; align-items: baseline; gap: 4mm; }
+  .row .l { font-weight: 700; }
+  .row .r { white-space: nowrap; }
+  .row2 { font-style: italic; font-size: 9.4pt; }
+  .row .stack { font-weight: 400; font-style: italic; }
+  ul { margin: 0.6mm 0 0 6mm; font-size: 9.6pt; }
+  li { margin-bottom: 0.4mm; padding-left: 0.6mm; }
+  .skills { margin-left: 2.2mm; font-size: 9.6pt; }
+  .skills div { margin-bottom: 0.4mm; }
+  .skills b { font-weight: 700; }
+</style>
+</head>
+<body>
+  <header>
+    <h1>Rudraksh Patel</h1>
+    <div class="contact">
+      Gujarat, India<span class="sep">|</span><a href="mailto:progammer.24052025@gmail.com"><u>progammer.24052025@gmail.com</u></a><span class="sep">|</span><a href="https://www.linkedin.com/in/rudraksh-patel-a07958364"><u>linkedin.com/in/rudraksh-patel-a07958364</u></a><br />
+      <a href="https://github.com/progammer24052025-png"><u>github.com/progammer24052025-png</u></a><span class="sep">|</span><a href="https://rudraksh-portfolio-cinematic.vercel.app"><u>rudraksh-portfolio-cinematic.vercel.app</u></a>
+    </div>
+  </header>
+
+  <section>
+    <h2>Education</h2>
+    <div class="entry">
+      <div class="row"><span class="l">GSFC University</span><span class="r">Vadodara, Gujarat</span></div>
+      <div class="row row2"><span>Bachelor of Technology in Computer Science and Engineering</span><span class="r">2026 – 2030 (expected)</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Experience</h2>
+    <div class="entry">
+      <div class="row"><span class="l">Independent Full-Stack Developer</span><span class="r">Aug 2025 – Present</span></div>
+      <div class="row row2"><span>Self-employed · web apps for local businesses</span><span class="r">Vadodara &amp; Surat, Gujarat</span></div>
+      <ul>
+        <li>Delivered online stores for <b>3 local businesses</b> (clothing, mobile phones, festive décor) with <b>Next.js, TypeScript and Firebase</b>, giving shops with no tech staff their own catalogue and admin panel without a paid SaaS store subscription.</li>
+        <li>Achieved a <b>Lighthouse score of 100</b> for SEO and accessibility on the Shubh Sajawat catalogue by compressing photos in the browser, serving them from the Vercel CDN and adding instant cache refresh from the admin panel.</li>
+        <li>Gave a WhatsApp-based décor shop a searchable retail/wholesale catalogue and a <b>one-tap WhatsApp enquiry list</b>, plus a staff panel for products, gallery, enquiries and festival banners.</li>
+        <li>Secured the Rudraksh Collection console with <b>phone-OTP, Google and email sign-in</b> (Firebase Auth) and protected the data layer with seed scripts and an end-to-end smoke test.</li>
+        <li>Added an <b>AI shopping assistant</b> to every page of the Mehta’s Mobiles store to help customers compare and choose phones, in a mobile-first layout built for its phone-first shoppers.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h2>Projects</h2>
+    <div class="entry">
+      <div class="row"><span class="l">CrimeGPT 2.0 <span class="stack">| TypeScript, React, Gemini API</span></span><span class="r"><a href="https://crime-gpt-gamma.vercel.app"><u>Live demo</u></a> · Jun 2026</span></div>
+      <ul>
+        <li>Built an AI investigation and legal-document platform for <b>Gujarat Police</b> at the <b>KANADSHIELD26</b> hackathon.</li>
+        <li>Generates <b>10 court-ready documents</b> (FIR, Chargesheet, Remand, Panchanama, LERS…) aligned with BNSS 2023, from <b>one shared case-data pool</b> so officers enter victim, accused and incident details once instead of per document.</li>
+      </ul>
+    </div>
+    <div class="entry">
+      <div class="row"><span class="l">Jarvis – Voice AI Assistant for Windows <span class="stack">| Python, Gemini API, PowerShell</span></span><span class="r"><a href="https://github.com/progammer24052025-png/Jarvis-Advance-V-1.0.0/releases/latest"><u>v1.0.2 release</u></a> · Nov 2026</span></div>
+      <ul>
+        <li>Developed a real-time, interruptible voice assistant that controls a Windows PC’s apps, files, web research and reminders.</li>
+        <li>Cut setup from a developer-only Python install to a <b>one-click MSI installer with an 8-step guided wizard</b>, so non-technical users can install it with no terminal.</li>
+        <li>Designed for privacy: responds only to its owner, keeps all data on the device and asks for confirmation before any risky action.</li>
+      </ul>
+    </div>
+    <div class="entry">
+      <div class="row"><span class="l">Advocate Pro <span class="stack">| JavaScript, PWA, IndexedDB</span></span><span class="r"><a href="https://advocate-pro-pi.vercel.app"><u>Live demo</u></a></span></div>
+      <ul>
+        <li>Built an offline-first practice manager for Gujarati advocates that works with <b>no internet after the first load</b>: case library, hearing calendar, fee tracker and receipts.</li>
+        <li>Digitised <b>13 official legal templates</b> (Vakalatnama, Bail Application, Plaint…) behind a step-by-step wizard with voice input.</li>
+      </ul>
+    </div>
+    <div class="entry">
+      <div class="row"><span class="l">J.A.R.V.I.S 2.0 <span class="stack">| FastAPI, LangChain, FAISS, Groq</span></span><span class="r"><a href="https://github.com/progammer24052025-png/Jarvis-V-2.0"><u>Source code</u></a></span></div>
+      <ul>
+        <li>Implemented <b>RAG long-term memory</b> on a FAISS vector store so the prompt stays a bounded size however much the assistant knows; added live web search and streamed speech output.</li>
+      </ul>
+    </div>
+    <div class="entry">
+      <div class="row"><span class="l">Cinematic Developer Portfolio <span class="stack">| Next.js, TypeScript, WebGL2</span></span><span class="r"><a href="https://rudraksh-portfolio-cinematic.vercel.app"><u>Live site</u></a></span></div>
+      <ul>
+        <li>Wrote a raymarched <b>WebGL2 shader</b> with verlet-rope physics and a 3D scroll-driven carousel; project stats come live from the <b>GitHub REST API</b> (ISR), with a rate-limited contact API and an AI chat assistant grounded in verified data.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h2>Technical Skills</h2>
+    <div class="skills">
+      <div><b>Languages:</b> TypeScript, JavaScript, Python, Kotlin, SQL, HTML/CSS</div>
+      <div><b>Frameworks:</b> React, Next.js, Node.js, Express, FastAPI, Tailwind CSS, Socket.io, LangChain</div>
+      <div><b>Databases &amp; Cloud:</b> Firebase (Auth, Realtime DB), MongoDB, PostgreSQL / Supabase, Vercel, Cloudflare Workers</div>
+      <div><b>AI &amp; Tools:</b> Gemini API, Groq, RAG (FAISS), Git, GitHub, PWA / IndexedDB, WebGL, PowerShell</div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Achievements</h2>
+    <ul style="margin-left: 8.2mm">
+      <li><b>KANADSHIELD26 Hackathon</b> (Jun 2026): designed and shipped CrimeGPT 2.0 for Gujarat Police.</li>
+      <li>Published <b>30 public GitHub repositories</b> and deployed <b>8 live web apps</b> since August 2025, all self-taught.</li>
+    </ul>
+  </section>
+</body>
+</html>

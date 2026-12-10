@@ -12,7 +12,7 @@ export const PORTFOLIO = {
   github: 'https://github.com/progammer24052025-png',
   linkedin: 'https://www.linkedin.com/in/rudraksh-patel-a07958364',
   /** Put your CV at public/resume.pdf and set this to '/resume.pdf' to show the download buttons. */
-  resume: '',
+  resume: '/resume.pdf',
   about:
     "I'm a first-year CSE student at GSFC University who learns by shipping. Since 2025 I've built AI tools for law enforcement, a Windows voice assistant with its own installer, and online stores for three local businesses in Vadodara and Surat. I own each one end to end: the idea, the design, the code and the deployment.",
   research:
