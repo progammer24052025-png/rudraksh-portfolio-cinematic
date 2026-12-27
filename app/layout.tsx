@@ -19,7 +19,7 @@ const spaceGrotesk = Space_Grotesk({
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://rudraksh-portfolio-cinematic.vercel.app'
 const TITLE = 'Rudraksh Patel: AI & Full-Stack Developer'
 const DESCRIPTION =
-  'BTech CSE student at GSFC University who ships real products: CrimeGPT for Gujarat Police, a Windows voice assistant, and online stores for local businesses.'
+  'BTech CSE student at GSFC University who ships real products: CrimeGPT for Gujarat Police, an AI assistant for Windows and Android, and online stores for local businesses.'
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

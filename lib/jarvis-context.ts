@@ -23,7 +23,7 @@ export function getJarvisContext(): string {
       p.built && `  Built: ${p.built.join('; ')}`,
       `  Stack: ${p.stack.join(', ')}`,
       p.live && `  Live: ${p.live}`,
-      `  Code: https://github.com/${GITHUB_USER}/${p.repo}`,
+      p.link ? `  ${p.link.label}: ${p.link.href} (source is private)` : `  Code: https://github.com/${GITHUB_USER}/${p.repo}`,
     ]
       .filter(Boolean)
       .join('\n'),

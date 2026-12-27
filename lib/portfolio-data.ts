@@ -14,7 +14,7 @@ export const PORTFOLIO = {
   /** Put your CV at public/resume.pdf and set this to '/resume.pdf' to show the download buttons. */
   resume: '/resume.pdf',
   about:
-    "I'm a first-year CSE student at GSFC University who learns by shipping. Since 2025 I've built AI tools for law enforcement, a Windows voice assistant with its own installer, and online stores for three local businesses in Vadodara and Surat. I own each one end to end: the idea, the design, the code and the deployment.",
+    "I'm a first-year CSE student at GSFC University who learns by shipping. Since 2025 I've built AI tools for law enforcement, a personal AI assistant for Windows and Android with its own installers, and online stores for three local businesses in Vadodara and Surat. I own each one end to end: the idea, the design, the code and the deployment.",
   research:
     'Right now: retrieval (RAG) memory that keeps an assistant’s token use bounded however much it knows, and voice-first desktop automation that people without a terminal can use.',
   skills: [
@@ -41,6 +41,7 @@ export const PORTFOLIO = {
         { name: 'Next.js', match: ['next.js'] },
         { name: 'Tailwind CSS', match: ['tailwind'] },
         { name: 'PWA / offline-first', match: ['pwa', 'indexeddb'] },
+        { name: '3D on the web (Three.js)', match: ['three.js'] },
       ],
     },
     {
@@ -66,7 +67,7 @@ export const PORTFOLIO = {
     {
       group: 'Desktop & delivery',
       skills: [
-        { name: 'Windows automation', match: ['powershell'] },
+        { name: 'Windows automation', match: ['windows'] },
         { name: 'Android (Kotlin)', match: ['kotlin'] },
         { name: 'Vercel / Cloudflare', match: ['cloudflare', 'next.js'] },
         { name: 'Payments (Razorpay)', match: ['razorpay'] },
@@ -82,7 +83,7 @@ export const PORTFOLIO = {
     { title: 'Backend & APIs', stack: 'Node.js · Express · FastAPI', match: ['node.js', 'express', 'fastapi'] },
     { title: 'Databases', stack: 'Firebase · MongoDB · PostgreSQL', match: ['firebase', 'realtime db', 'mongodb', 'postgresql', 'supabase'] },
     { title: 'AI-powered apps', stack: 'Gemini · LangChain · Groq · RAG', match: ['gemini', 'langchain', 'groq', 'faiss', 'ai assistant'] },
-    { title: 'Desktop & automation', stack: 'Python · PowerShell · Kotlin', match: ['python', 'powershell', 'kotlin'] },
+    { title: 'Desktop & automation', stack: 'Python · Windows · Kotlin', match: ['windows', 'kotlin'] },
     { title: 'Real-time & offline', stack: 'Socket.io · PWA · IndexedDB', match: ['socket.io', 'pwa', 'indexeddb'] },
   ],
   /** Logo grid. `icon` is a file in public/icons (simple-icons, CC0). */
@@ -111,7 +112,7 @@ export const PORTFOLIO = {
     {
       title: 'AI products',
       desc: 'LLM features people actually use: document generators, assistants that remember context, voice in and out.',
-      proof: ['Crime-GPT', 'Jarvis-Advance-V-1.0.0', 'Jarvis-V-2.0', 'mehtas-mobiles-platform-v-1-0-0'],
+      proof: ['Crime-GPT', 'atlas-releases', 'Jarvis-V-2.0', 'mehtas-mobiles-platform-v-1-0-0'],
     },
     {
       title: 'Full-stack web apps',
@@ -119,9 +120,9 @@ export const PORTFOLIO = {
       proof: ['rudraksh-collection-app', 'Shubh-Sajawat', 'Family-Chat', 'Career_Profile'],
     },
     {
-      title: 'Desktop assistants',
-      desc: 'Software that lives on the PC, not in a tab. It installs in two minutes and asks before it does anything risky.',
-      proof: ['Jarvis-Advance-V-1.0.0'],
+      title: 'Desktop & mobile assistants',
+      desc: 'Software that lives on the PC and the phone, not in a tab. It updates itself and asks before it does anything risky.',
+      proof: ['atlas-releases'],
     },
     {
       title: 'Tools for local businesses',
@@ -137,8 +138,9 @@ export const PORTFOLIO = {
     { date: '2025-08', title: 'Started shipping on GitHub', kind: 'Milestone' },
     { date: '2026', title: 'Began BTech CSE at GSFC University', kind: 'Education' },
     { date: '2026-06', title: 'KANADSHIELD26 hackathon: built CrimeGPT 2.0 for Gujarat Police', kind: 'Hackathon' },
-    { date: '2026-11', title: 'Released Jarvis v1.0.2, a one-click Windows installer', kind: 'Release' },
     { date: '2026-12', title: 'Launched Shubh Sajawat, a festive décor catalogue for a Surat shop', kind: 'Release' },
+    { date: '2026-12', title: 'Took Atlas to v1.2.5.20: nine public releases in one month', kind: 'Release' },
+    { date: '2026-12', title: 'Redesigned the Rudraksh Collection store, with an Uttarayan festival theme', kind: 'Release' },
   ],
 }
 

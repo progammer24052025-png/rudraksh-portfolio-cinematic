@@ -60,13 +60,13 @@ export function ProjectGrid({ projects, extras }: { projects: GridProject[]; ext
                 {p.images.desktop ? (
                   <Image
                     src={p.images.desktop}
-                    alt={`${p.title}: screenshot of the live app`}
+                    alt={`${p.title}: screenshot of the app`}
                     fill
                     sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw"
                     className="object-cover object-top transition-transform duration-700 group-hover:scale-105"
                   />
                 ) : (
-                  // No live build to screenshot: show the real tech, not a stock image
+                  // No screenshot yet: show the real tech, not a stock image
                   <div className="flex h-full flex-col justify-between p-5">
                     <span className="text-[10px] tracking-[0.3em] text-primary">SOURCE ONLY</span>
                     <div className="flex flex-wrap gap-x-3 gap-y-1 font-display text-lg leading-tight text-foreground/50">
@@ -105,12 +105,12 @@ export function ProjectGrid({ projects, extras }: { projects: GridProject[]; ext
                     </a>
                   )}
                   <a
-                    href={p.url}
+                    href={p.link?.href ?? p.url}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="flex items-center gap-1 text-foreground/80 hover:text-primary"
                   >
-                    CODE <ArrowUpRight className="size-3.5" aria-hidden="true" />
+                    {p.link?.label.toUpperCase() ?? 'CODE'} <ArrowUpRight className="size-3.5" aria-hidden="true" />
                   </a>
                   {p.updated && <span className="ml-auto text-muted-foreground">{p.updated.toUpperCase()}</span>}
                 </div>

@@ -389,3 +389,106 @@ body {
   background: radial-gradient(closest-side, rgb(0 0 0 / 0.7), transparent);
   filter: blur(18px);
 }
+
+/* Certificates: thumbnails stand in a rack like plates; the chosen one turns to face you */
+.cert-rack {
+  position: relative;
+  display: flex;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 1.5rem 2.5rem 2.75rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+  scroll-snap-type: x proximity;
+}
+.cert-rack::-webkit-scrollbar {
+  display: none;
+}
+.cert-rack > li {
+  flex: none;
+  width: 5.25rem;
+  perspective: 620px;
+  scroll-snap-align: center;
+}
+.cert-plate {
+  position: relative;
+  display: block;
+  width: 9rem;
+  aspect-ratio: 4 / 3;
+  margin-left: -1.875rem;
+  overflow: hidden;
+  border-radius: 6px;
+  border: 1px solid rgb(255 255 255 / 0.2);
+  background: #160d0e;
+  cursor: pointer;
+  transform: rotateY(52deg) scale(0.92);
+  filter: brightness(0.5) saturate(0.6);
+  box-shadow: 5px 0 0 -1px #2b0d0f, 24px 14px 30px -10px rgb(0 0 0 / 0.9);
+  transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1), filter 0.4s, box-shadow 0.4s, border-color 0.3s;
+}
+.cert-rack > li:has(.cert-plate:hover),
+.cert-rack > li:has(.cert-plate:focus-visible) {
+  position: relative;
+  z-index: 3;
+}
+.cert-rack > li:has(.cert-plate[aria-current]) {
+  position: relative;
+  z-index: 2;
+}
+.cert-plate:hover,
+.cert-plate:focus-visible {
+  transform: rotateY(18deg) translateY(-12px) scale(1.02);
+  filter: none;
+}
+.cert-plate[aria-current] {
+  transform: rotateY(0deg) translateY(-6px) scale(1);
+  filter: none;
+  border-color: oklch(0.7 0.22 27);
+  box-shadow: 0 0 34px -4px oklch(var(--glow) / 0.7), 0 20px 30px -12px rgb(0 0 0 / 0.9);
+}
+.cert-plate:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
+}
+
+/* Full-size view */
+.cert-zoom {
+  margin: auto;
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  overflow: visible;
+  opacity: 0;
+  transform: scale(0.94);
+  transition: opacity 0.25s, transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), overlay 0.35s allow-discrete, display 0.35s allow-discrete;
+}
+.cert-zoom img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 94vw;
+  max-height: 90svh;
+  border-radius: 6px;
+}
+.cert-zoom::backdrop {
+  background: rgb(6 2 3 / 0.88);
+}
+.cert-zoom[open] {
+  opacity: 1;
+  transform: none;
+}
+@starting-style {
+  .cert-zoom[open] {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cert-plate,
+  .cert-zoom {
+    transition: none;
+  }
+}

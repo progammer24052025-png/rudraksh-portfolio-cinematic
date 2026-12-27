@@ -6,6 +6,9 @@
  *   node scripts/capture-screenshots.mjs            # all targets
  *   node scripts/capture-screenshots.mjs crime-gpt  # just one
  *
+ * Image caches are keyed by file name, so when a screenshot changes give its target
+ * a new `version` and use the new name in lib/projects.ts, or visitors keep the old one.
+ *
  * Run it from the project root. Re-run whenever a project's UI changes.
  */
 import { mkdir } from 'node:fs/promises'
@@ -13,9 +16,12 @@ import path from 'node:path'
 import { chromium } from 'playwright-core'
 
 const TARGETS = [
+  { slug: 'atlas', url: 'https://atlas-sage.atlas-sage.workers.dev', mobile: true, settle: 8000 },
+  { slug: 'shubh-sajawat', version: '2026-12', url: 'https://shubh-sajawat.vercel.app', mobile: true, settle: 7000 },
+  { slug: 'anniversary', url: 'https://anniversarywishes-by-rdp.vercel.app', mobile: true, settle: 5000 },
   { slug: 'crime-gpt', url: 'https://crime-gpt-gamma.vercel.app', mobile: true },
-  { slug: 'rudraksh-collection', url: 'https://rudraksh-collection-app-beta.vercel.app', mobile: true, settle: 9000 },
-  { slug: 'advocate-pro', url: 'https://advocate-pro-pi.vercel.app', mobile: true },
+  { slug: 'rudraksh-collection', version: '2026-12', url: 'https://rudraksh-collection-app-beta.vercel.app', mobile: true, settle: 9000 },
+  { slug: 'advocate-pro', version: '2026-12', url: 'https://advocate-pro-pi.vercel.app', mobile: true },
   { slug: 'mehtas-mobiles', url: 'https://mehtas-mobiles-platform-v-1-0-0-five.vercel.app', mobile: true },
   // Family Chat's backend wasn't responding (2026-11-30). Add it back once it's up:
   // { slug: 'family-chat', url: 'https://family-chat-eqff.vercel.app', mobile: true, settle: 8000, waitGone: '.animate-spin' },
@@ -57,7 +63,7 @@ async function shoot(target, kind) {
     await page.waitForTimeout(600)
     const dir = path.join(OUT, target.slug)
     await mkdir(dir, { recursive: true })
-    const file = path.join(dir, `${kind}.jpg`)
+    const file = path.join(dir, `${kind}${target.version ? `-${target.version}` : ''}.jpg`)
     await page.screenshot({ path: file, type: 'jpeg', quality: 82 })
     console.log('✓', path.relative(process.cwd(), file))
   } catch (err) {

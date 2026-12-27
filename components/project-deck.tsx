@@ -151,12 +151,12 @@ function Detail({ project, onClose }: { project: DeckProject; onClose: () => voi
                 </a>
               )}
               <a
-                href={project.url}
+                href={project.link?.href ?? project.url}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center gap-2 rounded-full border border-white/15 px-5 py-2.5 text-[11px] font-semibold tracking-[0.18em] text-foreground transition-colors hover:border-primary hover:text-primary"
               >
-                SOURCE CODE <ArrowUpRight className="size-3.5" aria-hidden="true" />
+                {project.link?.label.toUpperCase() ?? 'SOURCE CODE'} <ArrowUpRight className="size-3.5" aria-hidden="true" />
               </a>
               <span className="flex items-center gap-3 text-[11px] tracking-[0.12em] text-muted-foreground">
                 {project.stars > 0 && (

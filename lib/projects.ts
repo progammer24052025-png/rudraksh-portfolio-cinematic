@@ -31,6 +31,8 @@ export type CuratedProject = {
   categories: ProjectCategory[]
   stack: string[]
   live?: string
+  /** Second button instead of "source code", for projects whose source is private */
+  link?: { label: string; href: string }
   badge?: string
   featured?: boolean
   problem?: string
@@ -58,25 +60,25 @@ export const PROJECTS: CuratedProject[] = [
     images: { desktop: '/projects/crime-gpt/desktop.jpg', mobile: '/projects/crime-gpt/mobile.jpg' },
   },
   {
-    repo: 'Jarvis-Advance-V-1.0.0',
-    title: 'Jarvis',
-    tagline: 'A voice-first personal AI assistant for Windows that runs your PC for you.',
-    badge: 'Desktop app · v1.0.2 installer',
+    // Atlas's source is private; atlas-releases is its public installer repo.
+    repo: 'atlas-releases',
+    title: 'Atlas',
+    tagline: 'A personal AI assistant that lives on your Windows PC and Android phone, and gets things done on both.',
+    badge: 'Windows + Android · v1.2.5.20',
     categories: ['AI', 'Desktop'],
-    stack: ['Python', 'Gemini AI', 'Kotlin', 'PowerShell'],
-    live: `https://github.com/${GITHUB_USER}/Jarvis-Advance-V-1.0.0/releases/latest`,
+    stack: ['Python', 'FastAPI', 'Kotlin', 'Groq', 'LangChain', 'FAISS', 'Windows', 'Android'],
+    live: `https://github.com/${GITHUB_USER}/atlas-releases/releases/latest`,
+    link: { label: 'Website', href: 'https://atlas-sage.atlas-sage.workers.dev' },
     featured: true,
     problem:
-      'Desktop assistants either live in a browser tab or need a terminal to set up. Normal people can use neither.',
+      'Most AI assistants can only talk. They can’t open your apps, find your files or message someone, and your history lives in someone else’s cloud.',
     built: [
-      'Real-time, interruptible voice conversation that controls apps, files, research and reminders',
-      'One-click MSI installer with an 8-step guided setup. No Python or command line needed',
-      'Privacy by design: obeys only its owner, keeps data on the PC, asks before anything risky',
+      'Runs several requests from one message in order: opens apps, clicks, types, sends files and WhatsApp messages',
+      'Asks before anything risky, with Approve and Deny as a Windows notification or by voice',
+      'Android companion app paired with the PC, and installers that update themselves',
+      'Data stays on the PC, with consent, export and delete built around India’s DPDP Act 2023',
     ],
-    images: {
-      desktop: '/projects/jarvis/setup-4-voice-audio.png',
-      extra: '/projects/jarvis/social-preview.png',
-    },
+    images: { desktop: '/projects/atlas/desktop.jpg', mobile: '/projects/atlas/mobile.jpg' },
   },
   {
     repo: 'rudraksh-collection-app',
@@ -89,13 +91,14 @@ export const PROJECTS: CuratedProject[] = [
     problem:
       'A family clothing store needed to sell online and manage its own catalogue without paying for a SaaS store.',
     built: [
-      'Storefront and staff admin console in one Next.js 16 app',
-      'Phone OTP, Google and email sign-in through Firebase Auth',
-      'Seed scripts and an end-to-end smoke test for the database layer',
+      'Storefront and staff admin console in one Next.js 16 app, with phone OTP, Google and email sign-in',
+      'December 2026 redesign: a live shop window, search that suggests what’s in stock, and photos for each colour',
+      'Festival themes that dress the whole shop on set dates, starting with Uttarayan',
+      'Share previews showing the chosen colour, price and offer, plus a smoke test for the database layer',
     ],
     images: {
-      desktop: '/projects/rudraksh-collection/desktop.jpg',
-      mobile: '/projects/rudraksh-collection/mobile.jpg',
+      desktop: '/projects/rudraksh-collection/desktop-2026-12.jpg',
+      mobile: '/projects/rudraksh-collection/mobile-2026-12.jpg',
     },
   },
   {
@@ -109,13 +112,13 @@ export const PROJECTS: CuratedProject[] = [
     problem:
       'A festive decoration shop takes orders on WhatsApp and needed a catalogue customers can browse, without a payment gateway or monthly fees.',
     built: [
-      'Catalogue with search, retail/wholesale filters and a one-tap WhatsApp enquiry list',
-      'Staff admin panel: products, photos, gallery, enquiries and festival banners',
+      'Catalogue with site-wide search, retail/wholesale filters and a one-tap WhatsApp enquiry list',
+      'Staff admin panel with Ctrl+K search: products, photos, gallery, enquiries and festival banners',
       'Photos compressed in the browser and served from the Vercel CDN, with instant cache refresh. Lighthouse 100 for SEO and accessibility',
     ],
     images: {
-      desktop: '/projects/shubh-sajawat/desktop.jpg',
-      mobile: '/projects/shubh-sajawat/mobile.jpg',
+      desktop: '/projects/shubh-sajawat/desktop-2026-12.jpg',
+      mobile: '/projects/shubh-sajawat/mobile-2026-12.jpg',
     },
   },
   {
@@ -134,8 +137,8 @@ export const PROJECTS: CuratedProject[] = [
       '13 official legal templates (Vakalatnama, Bail Application, Plaint…) with a step-by-step wizard',
     ],
     images: {
-      desktop: '/projects/advocate-pro/desktop.jpg',
-      mobile: '/projects/advocate-pro/mobile.jpg',
+      desktop: '/projects/advocate-pro/desktop-2026-12.jpg',
+      mobile: '/projects/advocate-pro/mobile-2026-12.jpg',
     },
   },
   {
@@ -170,6 +173,14 @@ export const PROJECTS: CuratedProject[] = [
     },
   },
   {
+    repo: 'DreamScape-V-1.0.0-',
+    title: 'DreamScape',
+    tagline: 'A cozy 3D island-building game for the browser. It works offline and saves on your own device.',
+    categories: ['Frontend'],
+    stack: ['Next.js', 'TypeScript', 'Three.js', 'React Three Fiber', 'Zustand', 'PWA'],
+    images: { desktop: '/projects/dreamscape/desktop.jpg' },
+  },
+  {
     repo: 'Career_Profile',
     title: 'CareerProfile',
     tagline: 'Compares a student’s skills against transparent requirements for 10 careers.',
@@ -177,6 +188,15 @@ export const PROJECTS: CuratedProject[] = [
     stack: ['Next.js', 'Supabase', 'PostgreSQL'],
     live: 'https://career-profile-beryl.vercel.app',
     images: { desktop: '/projects/career-profile/desktop.jpg' },
+  },
+  {
+    repo: 'Nexus-Learn',
+    title: 'Nexus Learn',
+    tagline: 'Competency-training prototype with learner, trainer and admin views, running on demo data.',
+    badge: 'Prototype',
+    categories: ['Full-Stack'],
+    stack: ['Next.js 16', 'TypeScript', 'Firebase', 'Tailwind CSS'],
+    images: { desktop: '/projects/nexus-learn/desktop.jpg' },
   },
   {
     repo: 'Jarvis-V-2.0',
@@ -204,6 +224,15 @@ export const PROJECTS: CuratedProject[] = [
     images: { desktop: '/projects/streamx/desktop.jpg' },
   },
   {
+    repo: 'Happy-Marriage-Anniversary-website',
+    title: 'Anniversary Surprise',
+    tagline: 'A scroll-driven 3D greeting: a photo dissolves into stars, with music generated in the browser.',
+    categories: ['Frontend'],
+    stack: ['JavaScript', 'Three.js', 'Web Audio'],
+    live: 'https://anniversarywishes-by-rdp.vercel.app',
+    images: { desktop: '/projects/anniversary/desktop.jpg', mobile: '/projects/anniversary/mobile.jpg' },
+  },
+  {
     repo: 'airbnb-clone',
     title: 'Airbnb Clone',
     tagline: 'Listings, favourites, bookings and a host panel, built on Express and EJS.',
@@ -220,7 +249,6 @@ export const HIDDEN_REPOS = new Set([
   'my-protfolio',
   'rudraksh-portfolio-cinematic',
   'Python-Codes',
-  'atlas-releases',
   'stream-x',
   'Crime-GPT-V2',
   'Scam-Radar-India_V-1',
@@ -228,5 +256,4 @@ export const HIDDEN_REPOS = new Set([
   'Quick-bite',
   'VidCraftAi',
   'AuraConnect',
-  'DreamScape-V-1.0.0-',
 ])

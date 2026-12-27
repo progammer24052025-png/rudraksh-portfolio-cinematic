@@ -7,6 +7,8 @@ import {
 } from 'ai'
 import { google } from '@ai-sdk/google'
 import { JARVIS_SYSTEM_PROMPT } from '@/lib/portfolio-data'
+import { getPublicCertificates } from '@/lib/certificate-store'
+import { formatDate } from '@/lib/certificates'
 import { getJarvisContext } from '@/lib/jarvis-context'
 import { clientIp, rateLimit } from '@/lib/rate-limit'
 
@@ -54,7 +56,12 @@ export async function POST(req: Request) {
   if (tooLong) return json(413, { error: 'That message is a bit long for Jarvis. Keep it under 1,000 characters.' })
 
   // Get dynamic portfolio context for RAG-like behavior
-  const portfolioContext = getJarvisContext()
+  const certificates = await getPublicCertificates().catch(() => [])
+  const portfolioContext =
+    getJarvisContext() +
+    (certificates.length
+      ? `\nCERTIFICATES:\n${certificates.map((c) => `- ${c.title}, ${c.issuer} (${formatDate(c.date)})${c.verifyUrl ? ` Verify: ${c.verifyUrl}` : ''}`).join('\n')}\n`
+      : '')
 
   // Combine system prompt with dynamic context
   const systemPrompt = `${JARVIS_SYSTEM_PROMPT}

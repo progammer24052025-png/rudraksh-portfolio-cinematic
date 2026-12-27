@@ -5,17 +5,20 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { Download, Menu, X } from 'lucide-react'
 import { PORTFOLIO } from '@/lib/portfolio-data'
 
-const links = [
+const LINKS = [
   { label: 'PROJECTS', href: '#projects' },
   { label: 'ABOUT', href: '#about' },
   { label: 'SERVICES', href: '#services' },
   { label: 'SKILLS', href: '#skills' },
+  { label: 'CERTIFICATES', href: '#certificates' },
   { label: 'JOURNEY', href: '#journey' },
   { label: 'CONTACT', href: '#contact' },
 ]
 
 /** Floating glass bar with a red "Let's talk" pill, plus a full-screen menu on phones. */
-export function SiteNav() {
+export function SiteNav({ hasCertificates = false }: { hasCertificates?: boolean }) {
+  // No dead link while there is nothing to show yet
+  const links = LINKS.filter((l) => hasCertificates || l.href !== '#certificates')
   const [open, setOpen] = useState(false)
 
   useEffect(() => {
@@ -39,12 +42,12 @@ export function SiteNav() {
           <span className="text-primary">R</span>UDRAKSH<span className="text-primary">.</span>
         </a>
 
-        <div className="hidden items-center gap-7 lg:flex">
+        <div className="hidden items-center gap-4 lg:flex xl:gap-6">
           {links.map((l) => (
             <a
               key={l.label}
               href={l.href}
-              className="text-[11px] font-medium tracking-[0.22em] text-foreground/75 transition-colors hover:text-primary"
+              className="text-[11px] font-medium tracking-[0.14em] xl:tracking-[0.2em] text-foreground/75 transition-colors hover:text-primary"
             >
               {l.label}
             </a>
